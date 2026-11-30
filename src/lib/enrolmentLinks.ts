@@ -106,3 +106,4 @@ export const STUDENT_EXAM_BANK_URL = `${EXAM_BASE}/student`;
 
 /** The learning portal (LMS): where students study their courses. */
 export const LEARNING_PORTAL_URL = 'https://portal.tynesideacademy.com/learn';
+export const ACADEMY_ACCOUNT_LOGIN_URL = 'https://crm.tynesideacademy.com/login';

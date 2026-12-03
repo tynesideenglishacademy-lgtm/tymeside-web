@@ -20,7 +20,7 @@
  *   - Operating since 2015
  *   - Third parties the site loads: Supabase (database, authentication and
  *     private storage), FormSubmit (careers notification), Vercel (hosting and
- *     cookieless analytics), Google Maps (embedded
+ *     cookieless analytics), Metricool (cookieless audience measurement), Google Maps (embedded
  *     map on the contact section), Google Fonts + Sentry (only after cookie
  *     consent).
  */
@@ -138,7 +138,7 @@ const es: Record<LegalSlug, LegalDoc> = {
         heading: '5. Destinatarios y encargados del tratamiento',
         paragraphs: [
           'No cedemos tus datos a terceros salvo obligación legal.',
-          'Utilizamos proveedores que actúan como encargados del tratamiento: Supabase (base de datos, autenticación y almacenamiento privado), Vercel (alojamiento y analítica web sin cookies) y, para la notificación de candidaturas, FormSubmit o Resend según la configuración activa. El CV permanece en almacenamiento privado y la notificación incluye únicamente su referencia privada.',
+          'Utilizamos proveedores que actúan como encargados del tratamiento: Supabase (base de datos, autenticación y almacenamiento privado), Vercel (alojamiento y analítica web sin cookies), Metricool (medición de audiencia sin cookies) y, para la notificación de candidaturas, FormSubmit o Resend según la configuración activa. El CV permanece en almacenamiento privado y la notificación incluye únicamente su referencia privada.',
           'Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD (cláusulas contractuales tipo).',
           '[PENDIENTE: confirmar la relación completa de encargados y la firma de los contratos del art. 28 RGPD.]',
         ],
@@ -169,7 +169,7 @@ const es: Record<LegalSlug, LegalDoc> = {
         heading: '1. Qué usamos',
         paragraphs: [
           'Almacenamiento técnico imprescindible: guardamos en el almacenamiento local de tu navegador únicamente tu decisión sobre este aviso, para no volver a preguntártelo. No requiere consentimiento.',
-          'Vercel Web Analytics funciona sin cookies y se utiliza para obtener métricas agregadas del sitio. No utilizamos cookies publicitarias ni identificadores de seguimiento entre sitios.',
+          'Vercel Web Analytics y Metricool se utilizan para medir el tráfico del sitio sin cookies ni identificadores persistentes de visitantes. Metricool registra la página visitada, la página de referencia y el tamaño de la ventana, y utiliza la dirección IP de la conexión para determinar el país. No utilizamos cookies publicitarias.',
         ],
       },
       {
@@ -290,7 +290,7 @@ const en: Record<LegalSlug, LegalDoc> = {
         heading: '5. Recipients and processors',
         paragraphs: [
           'We do not share your data with third parties except where required by law.',
-          'We use providers acting as data processors: Supabase (database, authentication and private storage), Vercel (hosting and cookieless web analytics) and, for application notifications, FormSubmit or Resend depending on the active configuration. The CV stays in private storage and only its private reference is included in the notification.',
+          'We use providers acting as data processors: Supabase (database, authentication and private storage), Vercel (hosting and cookieless web analytics), Metricool (cookieless audience measurement) and, for application notifications, FormSubmit or Resend depending on the active configuration. The CV stays in private storage and only its private reference is included in the notification.',
           'Some of these providers may process data outside the European Economic Area under the safeguards set out in the GDPR (standard contractual clauses).',
           '[PENDIENTE: confirm the full list of processors and that Art. 28 GDPR contracts are signed.]',
         ],
@@ -321,7 +321,7 @@ const en: Record<LegalSlug, LegalDoc> = {
         heading: '1. What we use',
         paragraphs: [
           'Essential technical storage: we save only your decision about this notice in your browser’s local storage, so we do not ask again. No consent is required.',
-          'Vercel Web Analytics operates without cookies and is used for aggregate site metrics. We do not use advertising cookies or cross-site tracking identifiers.',
+          'Vercel Web Analytics and Metricool measure site traffic without cookies or persistent visitor identifiers. Metricool records the page visited, referring page and window dimensions, and uses the connection IP address to determine the country. We do not use advertising cookies.',
         ],
       },
       {

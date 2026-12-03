@@ -19,6 +19,7 @@ import CookieBanner from './components/CookieBanner'
 import LegalPage from './components/LegalPage'
 import StudentAreaErrorBoundary from './components/StudentAreaErrorBoundary'
 import { initReveal } from './lib/reveal'
+import { trackMetricoolPage } from './lib/metricool'
 
 // jsPDF + html2canvas are ~380 kB and only the level test ever uses them.
 // Split out so a visitor landing on the marketing page never downloads them.
@@ -62,6 +63,10 @@ function Home() {
 
 function App() {
   const location = useLocation()
+
+  useEffect(() => {
+    trackMetricoolPage(location.pathname + location.search)
+  }, [location.pathname, location.search])
 
   // Re-run per route: the level-test page mounts a different tree. When a
   // section link arrives from a legal or campaign page, React mounts the home

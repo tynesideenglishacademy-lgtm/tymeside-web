@@ -49,6 +49,7 @@ export const ROUTES = [
   '/newcastle',
   '/level-test',
   '/recursos',
+  '/podcast',
   '/examen-prueba-ingles',
 ];
 

@@ -33,6 +33,7 @@ const AptisOposiciones = lazy(() => import('./components/AptisOposiciones'))
 // somewhere a general visitor lands, so it stays out of the main bundle.
 const Empresas = lazy(() => import('./components/Empresas'))
 const ServiceLanding = lazy(() => import('./components/ServiceLanding'))
+const Podcast = lazy(() => import('./components/Podcast'))
 const StudentArea = lazy(() => import('./components/StudentArea'))
 const StudentLibraryPreview = import.meta.env.DEV ? lazy(() => import('./components/StudentLibraryPreview')) : null
 const PracticeExamLanding = lazy(() => import('./components/PracticeExamLanding'))
@@ -63,10 +64,11 @@ function Home() {
 
 function App() {
   const location = useLocation()
+  const isPodcast = /^\/podcast\/?$/i.test(location.pathname)
 
   useEffect(() => {
-    trackMetricoolPage(location.pathname + location.search)
-  }, [location.pathname, location.search])
+    if (!isPodcast) trackMetricoolPage(location.pathname + location.search)
+  }, [isPodcast, location.pathname, location.search])
 
   // Re-run per route: the level-test page mounts a different tree. When a
   // section link arrives from a legal or campaign page, React mounts the home
@@ -96,6 +98,7 @@ function App() {
         <Route path="/alumnos" element={<StudentAreaErrorBoundary><Suspense fallback={<div className="route-loading" />}><StudentArea /></Suspense></StudentAreaErrorBoundary>} />
         {StudentLibraryPreview && <Route path="/alumnos-preview" element={<Suspense fallback={<div className="route-loading" />}><StudentLibraryPreview /></Suspense>} />}
         <Route path="/recursos" element={<Suspense fallback={<div className="route-loading" />}><ResourcesHub /></Suspense>} />
+        <Route path="/podcast" element={<Suspense fallback={<div className="route-loading" />}><Podcast /></Suspense>} />
         <Route path="/examen-prueba-ingles" element={<Suspense fallback={<div className="route-loading" />}><PracticeExamLanding /></Suspense>} />
         <Route
           path="/aptis-oposiciones"
@@ -138,7 +141,7 @@ function App() {
       <CookieBanner />
       {/* Cookieless page + custom-event analytics (see src/lib/analytics.ts).
           No consent gate: it sets no cookies and stores no personal data. */}
-      <Analytics />
+      {!isPodcast && <Analytics />}
     </>
   )
 }

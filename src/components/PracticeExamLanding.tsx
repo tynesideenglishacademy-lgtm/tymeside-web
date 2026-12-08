@@ -131,7 +131,7 @@ const PracticeExamLanding = () => {
             <aside>
               <h3>{text.studentTitle}</h3>
               <p>{text.studentBody}</p>
-              <Link to="/alumnos">{text.studentCta}</Link>
+              <Link reloadDocument to="/alumnos">{text.studentCta}</Link>
             </aside>
           </div>
         </section>

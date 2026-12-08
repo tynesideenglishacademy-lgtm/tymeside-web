@@ -169,7 +169,7 @@ const es: Record<LegalSlug, LegalDoc> = {
         heading: '1. Qué usamos',
         paragraphs: [
           'Almacenamiento técnico imprescindible: guardamos en el almacenamiento local de tu navegador únicamente tu decisión sobre este aviso, para no volver a preguntártelo. No requiere consentimiento.',
-          'Vercel Web Analytics y Metricool se utilizan para medir el tráfico del sitio sin cookies ni identificadores persistentes de visitantes. Metricool registra la página visitada, la página de referencia y el tamaño de la ventana, y utiliza la dirección IP de la conexión para determinar el país. No utilizamos cookies publicitarias.',
+          'Vercel Web Analytics y Metricool se utilizan, solo con tu consentimiento, para medir el tráfico de las páginas públicas. No se utilizan en el área de alumnos.',
         ],
       },
       {
@@ -183,7 +183,7 @@ const es: Record<LegalSlug, LegalDoc> = {
       {
         heading: '3. Cómo cambiar tu decisión',
         paragraphs: [
-          'Puedes abrir «Configurar privacidad» en el pie de cualquier página para aceptar, rechazar o cambiar cada servicio opcional. Al retirar la monitorización, la página se recarga para detenerla.',
+          'Puedes abrir «Configurar privacidad» en el pie de cualquier página para aceptar, rechazar o cambiar cada servicio opcional. Al retirar la monitorización o la medición de visitas, la página se recarga para detenerlas.',
           'También puedes configurar tu navegador para bloquear o eliminar cookies de terceros.',
         ],
       },
@@ -321,7 +321,7 @@ const en: Record<LegalSlug, LegalDoc> = {
         heading: '1. What we use',
         paragraphs: [
           'Essential technical storage: we save only your decision about this notice in your browser’s local storage, so we do not ask again. No consent is required.',
-          'Vercel Web Analytics and Metricool measure site traffic without cookies or persistent visitor identifiers. Metricool records the page visited, referring page and window dimensions, and uses the connection IP address to determine the country. We do not use advertising cookies.',
+          'Vercel Web Analytics and Metricool are used only with your consent to measure traffic on public pages. They are not used in the student area.',
         ],
       },
       {
@@ -335,7 +335,7 @@ const en: Record<LegalSlug, LegalDoc> = {
       {
         heading: '3. How to change your decision',
         paragraphs: [
-          'Open “Privacy settings” in the footer of any page to accept, reject or change each optional service. Withdrawing monitoring permission reloads the page to stop it.',
+          'Open “Privacy settings” in the footer of any page to accept, reject or change each optional service. Withdrawing monitoring or analytics permission reloads the page to stop it.',
           'You can also configure your browser to block or delete third-party cookies.',
         ],
       },

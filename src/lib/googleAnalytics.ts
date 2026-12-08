@@ -5,6 +5,7 @@ const CONTAINER = 'GTM-NBX29MBB';
 const MEASUREMENT = 'G-TEKX8WJL6T';
 const CANONICAL_ORIGIN = 'https://www.tynesideacademy.com';
 const enabled = import.meta.env.VITE_GTM_CONTAINER_ID === CONTAINER;
+const previewDiagnostics = import.meta.env.VITE_GTM_PREVIEW_DIAGNOSTICS === 'true';
 const denied = {
   analytics_storage: 'denied',
   ad_storage: 'denied',
@@ -29,8 +30,9 @@ function command(..._parameters: unknown[]): void {
 }
 
 function activePath(): string | undefined {
-  const { pathname, search } = window.location;
-  if (!readPreferences()?.analytics || search || !isPublicAnalyticsPath(pathname)) return;
+  const { hostname, pathname, search } = window.location;
+  const tagAssistantPreview = previewDiagnostics && hostname.endsWith('.vercel.app') && /^\?gtm_debug=\d+$/.test(search);
+  if (!readPreferences()?.analytics || (search && !tagAssistantPreview) || !isPublicAnalyticsPath(pathname)) return;
   return pathname.replace(/\/+$/, '') || '/';
 }
 

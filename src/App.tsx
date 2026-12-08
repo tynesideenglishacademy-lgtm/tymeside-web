@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import Navigation from './components/Navigation'
@@ -22,6 +22,7 @@ import { initReveal } from './lib/reveal'
 import { trackMetricoolPage } from './lib/metricool'
 import { CONSENT_CHANGED_EVENT, readPreferences } from './lib/consent'
 import { isPublicAnalyticsPath } from './lib/analyticsPolicy'
+import { updateGoogleAnalytics } from './lib/googleAnalytics'
 
 // jsPDF + html2canvas are ~380 kB and only the level test ever uses them.
 // Split out so a visitor landing on the marketing page never downloads them.
@@ -75,6 +76,10 @@ function App() {
 
   useEffect(() => {
     if (analyticsConsent) trackMetricoolPage(location.pathname + location.search)
+  }, [analyticsConsent, location.pathname, location.search])
+
+  useLayoutEffect(() => {
+    updateGoogleAnalytics()
   }, [analyticsConsent, location.pathname, location.search])
 
   // Re-run per route: the level-test page mounts a different tree. When a

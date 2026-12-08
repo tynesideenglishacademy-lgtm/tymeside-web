@@ -49,7 +49,7 @@ const ResourcesHub = () => {
               <p>{english ? 'Official Cambridge preparation links, free Tyneside practice and a private library for our students—all without mixing in CRM homework.' : 'Enlaces oficiales de preparación Cambridge, práctica gratuita Tyneside y una biblioteca privada para nuestros alumnos, sin mezclar aquí las tareas del CRM.'}</p>
               <div className="resources-hero-actions">
                 <Link to="/level-test" className="btn-editorial-primary">{english ? 'Take the 5-minute level test' : 'Haz la prueba de nivel de 5 minutos'}</Link>
-                <Link to="/alumnos" className="resources-inline-link">{english ? 'Student access' : 'Acceso de alumnos'} →</Link>
+                <Link reloadDocument to="/alumnos" className="resources-inline-link">{english ? 'Student access' : 'Acceso de alumnos'} →</Link>
               </div>
             </div>
           </div>
@@ -87,7 +87,7 @@ const ResourcesHub = () => {
             <div className="resources-tool-grid">
               <article><span>01</span><h3>{english ? 'Quick level test' : 'Prueba de nivel rápida'}</h3><p>{english ? 'A short adaptive check to orient your next step.' : 'Una evaluación adaptativa breve para orientar tu siguiente paso.'}</p><Link to="/level-test">{english ? 'Start the test' : 'Empezar el test'} →</Link></article>
               <article><span>02</span><h3>{english ? 'Full free exam' : 'Examen completo gratuito'}</h3><p>{english ? 'Reading, Use of English, Listening and Writing with a CEFR result.' : 'Reading, Use of English, Listening y Writing con resultado CEFR.'}</p><Link to="/examen-prueba-ingles">{english ? 'Try the exam' : 'Hacer el examen'} →</Link></article>
-              <article><span>03</span><h3>{english ? 'Student library' : 'Biblioteca de alumnos'}</h3><p>{english ? 'Exam bank, writing guides, collocations and worksheets reserved for enrolled students.' : 'Banco de exámenes, guías de writing, collocations y fichas reservadas para alumnos matriculados.'}</p><Link to="/alumnos">{english ? 'Sign in' : 'Iniciar sesión'} →</Link></article>
+              <article><span>03</span><h3>{english ? 'Student library' : 'Biblioteca de alumnos'}</h3><p>{english ? 'Exam bank, writing guides, collocations and worksheets reserved for enrolled students.' : 'Banco de exámenes, guías de writing, collocations y fichas reservadas para alumnos matriculados.'}</p><Link reloadDocument to="/alumnos">{english ? 'Sign in' : 'Iniciar sesión'} →</Link></article>
             </div>
           </div>
         </section>

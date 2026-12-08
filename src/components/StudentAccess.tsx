@@ -13,7 +13,7 @@ const StudentAccess = () => {
           <p>{t('student_area.home_desc')}</p>
         </div>
         <div className="student-access-actions">
-          <Link to="/alumnos" className="btn-editorial-primary">{t('student_area.open')}</Link>
+          <Link reloadDocument to="/alumnos" className="btn-editorial-primary">{t('student_area.open')}</Link>
           <Link to="/recursos" className="text-link">{t('resources.material')}</Link>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import Navigation from './components/Navigation'
@@ -20,6 +20,8 @@ import LegalPage from './components/LegalPage'
 import StudentAreaErrorBoundary from './components/StudentAreaErrorBoundary'
 import { initReveal } from './lib/reveal'
 import { trackMetricoolPage } from './lib/metricool'
+import { CONSENT_CHANGED_EVENT, readPreferences } from './lib/consent'
+import { isPublicAnalyticsPath } from './lib/analyticsPolicy'
 
 // jsPDF + html2canvas are ~380 kB and only the level test ever uses them.
 // Split out so a visitor landing on the marketing page never downloads them.
@@ -64,11 +66,17 @@ function Home() {
 
 function App() {
   const location = useLocation()
-  const isPodcast = /^\/podcast\/?$/i.test(location.pathname)
+  const [analyticsConsent, setAnalyticsConsent] = useState(() => readPreferences()?.analytics === true)
 
   useEffect(() => {
-    if (!isPodcast) trackMetricoolPage(location.pathname + location.search)
-  }, [isPodcast, location.pathname, location.search])
+    const update = () => setAnalyticsConsent(readPreferences()?.analytics === true)
+    window.addEventListener(CONSENT_CHANGED_EVENT, update)
+    return () => window.removeEventListener(CONSENT_CHANGED_EVENT, update)
+  }, [])
+
+  useEffect(() => {
+    if (analyticsConsent) trackMetricoolPage(location.pathname + location.search)
+  }, [analyticsConsent, location.pathname, location.search])
 
   // Re-run per route: the level-test page mounts a different tree. When a
   // section link arrives from a legal or campaign page, React mounts the home
@@ -139,9 +147,17 @@ function App() {
       </Routes>
       <WhatsAppFab />
       <CookieBanner />
-      {/* Cookieless page + custom-event analytics (see src/lib/analytics.ts).
-          No consent gate: it sets no cookies and stores no personal data. */}
-      {!isPodcast && <Analytics />}
+      {analyticsConsent && isPublicAnalyticsPath(location.pathname) && !location.search && (
+        <Analytics route={location.pathname} path={location.pathname} beforeSend={event => {
+          if (!readPreferences()?.analytics || !isPublicAnalyticsPath(window.location.pathname) || window.location.search) return null
+          try {
+            const url = new URL(event.url, window.location.origin)
+            if (url.origin !== window.location.origin || !isPublicAnalyticsPath(url.pathname) || url.search) return null
+            url.hash = ''
+            return { ...event, url: url.toString() }
+          } catch { return null }
+        }} />
+      )}
     </>
   )
 }

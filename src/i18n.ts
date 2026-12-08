@@ -373,7 +373,7 @@ const resources = {
       },
       cookie: {
         aria: "Aviso de cookies",
-        message: "Puedes elegir por separado las tipografías de Google, la monitorización de errores y Google Maps. Los servicios opcionales permanecen desactivados hasta que los autorizas. Guardamos tu elección en este navegador.",
+        message: "Puedes elegir por separado las tipografías de Google, la monitorización de errores, Google Maps y la medición de visitas. Los servicios opcionales permanecen desactivados hasta que los autorizas. Guardamos tu elección en este navegador.",
         more: "Más información sobre las cookies",
         accept: "Aceptar todo",
         essential: "Solo lo imprescindible",
@@ -382,6 +382,7 @@ const resources = {
         fonts: "Tipografías de Google",
         monitoring: "Monitorización de errores (sin grabación de sesión)",
         maps: "Google Maps",
+        analytics: "Medición de visitas",
         save: "Guardar selección"
       }
     }
@@ -757,7 +758,7 @@ const resources = {
       },
       cookie: {
         aria: "Cookie notice",
-        message: "Choose Google Fonts, error monitoring and Google Maps separately. Optional services stay off until you allow them. We save your choice in this browser.",
+        message: "Choose Google Fonts, error monitoring, Google Maps and website analytics separately. Optional services stay off until you allow them. We save your choice in this browser.",
         more: "Learn more about cookies",
         accept: "Accept all",
         essential: "Essential only",
@@ -766,6 +767,7 @@ const resources = {
         fonts: "Google Fonts",
         monitoring: "Error monitoring (no session recording)",
         maps: "Google Maps",
+        analytics: "Website analytics",
         save: "Save selection"
       }
     }

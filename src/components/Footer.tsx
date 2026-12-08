@@ -45,8 +45,8 @@ const Footer = () => {
               <li><Link to="/recursos" className="footer-link">{t('nav.resources', { defaultValue: 'Recursos A2–C2' })}</Link></li>
               <li><Link to="/level-test" className="footer-link">{t('resources.test')}</Link></li>
               <li><Link to="/examen-prueba-ingles" className="footer-link">{t('resources.practice_exam')}</Link></li>
-              <li><Link to="/alumnos" className="footer-link">{t('student_area.label')}</Link></li>
-              <li><Link to="/alumnos" className="footer-link">{t('resources.exam_bank')}</Link></li>
+              <li><Link reloadDocument to="/alumnos" className="footer-link">{t('student_area.label')}</Link></li>
+              <li><Link reloadDocument to="/alumnos" className="footer-link">{t('resources.exam_bank')}</Link></li>
               <li><Link to="/#contact" className="footer-link">{t('resources.calendar')}</Link></li>
             </ul>
           </div>

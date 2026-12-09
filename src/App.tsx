@@ -36,6 +36,7 @@ const AptisOposiciones = lazy(() => import('./components/AptisOposiciones'))
 // somewhere a general visitor lands, so it stays out of the main bundle.
 const Empresas = lazy(() => import('./components/Empresas'))
 const ServiceLanding = lazy(() => import('./components/ServiceLanding'))
+const Podcast = lazy(() => import('./components/Podcast'))
 const StudentArea = lazy(() => import('./components/StudentArea'))
 const StudentLibraryPreview = import.meta.env.DEV ? lazy(() => import('./components/StudentLibraryPreview')) : null
 const PracticeExamLanding = lazy(() => import('./components/PracticeExamLanding'))
@@ -110,6 +111,7 @@ function App() {
         <Route path="/alumnos" element={<StudentAreaErrorBoundary><Suspense fallback={<div className="route-loading" />}><StudentArea /></Suspense></StudentAreaErrorBoundary>} />
         {StudentLibraryPreview && <Route path="/alumnos-preview" element={<Suspense fallback={<div className="route-loading" />}><StudentLibraryPreview /></Suspense>} />}
         <Route path="/recursos" element={<Suspense fallback={<div className="route-loading" />}><ResourcesHub /></Suspense>} />
+        <Route path="/podcast" element={<Suspense fallback={<div className="route-loading" />}><Podcast /></Suspense>} />
         <Route path="/examen-prueba-ingles" element={<Suspense fallback={<div className="route-loading" />}><PracticeExamLanding /></Suspense>} />
         <Route
           path="/aptis-oposiciones"

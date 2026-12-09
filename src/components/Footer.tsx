@@ -43,6 +43,7 @@ const Footer = () => {
             <h2 className="footer-heading">{t('resources.title')}</h2>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, color: '#C3D0DC', fontSize: '0.95rem', lineHeight: 2.1 }}>
               <li><Link to="/recursos" className="footer-link">{t('nav.resources', { defaultValue: 'Recursos A2–C2' })}</Link></li>
+              <li><Link reloadDocument to="/podcast" className="footer-link">Tyneside Talks</Link></li>
               <li><Link to="/level-test" className="footer-link">{t('resources.test')}</Link></li>
               <li><Link to="/examen-prueba-ingles" className="footer-link">{t('resources.practice_exam')}</Link></li>
               <li><Link reloadDocument to="/alumnos" className="footer-link">{t('student_area.label')}</Link></li>

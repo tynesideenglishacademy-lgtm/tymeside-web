@@ -27,6 +27,7 @@ const ROUTE_TO_SNAPSHOT: Record<string, string> = {
   '/level-test': 'level-test',
   '/recursos': 'recursos',
   '/examen-prueba-ingles': 'examen-prueba-ingles',
+  '/podcast': 'podcast',
 };
 
 // Vercel statically parses this export at build time to build its edge
@@ -49,6 +50,7 @@ export const config = {
     '/level-test',
     '/recursos',
     '/examen-prueba-ingles',
+    '/podcast',
   ],
 };
 

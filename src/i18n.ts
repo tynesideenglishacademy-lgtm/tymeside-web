@@ -96,6 +96,7 @@ const resources = {
         label: "Claves del éxito"
       },
       examprep: {
+        courses_link: "Ver preparación de exámenes",
         title: "Acredita tu Nivel: Preparación de Exámenes Oficiales",
         p1: "Tu esfuerzo merece reconocimiento oficial. En Tyneside English Academy somos especialistas en preparar a nuestros alumnos para superar con éxito las certificaciones internacionales más demandadas.",
         p2: "Te entrenamos con simulacros reales, estrategias de examen y refuerzo específico para Cambridge. Además, nuestra afiliación con Exams Levante, centro examinador Platinum ES850, conecta la preparación con la convocatoria oficial. No solo te enseñamos inglés; te enseñamos a aprobar.",
@@ -481,6 +482,7 @@ const resources = {
         label: "Keys to success"
       },
       examprep: {
+        courses_link: "Explore exam preparation",
         title: "Certify Your Level: Official Exam Preparation",
         p1: "Your effort deserves official recognition. At Tyneside English Academy, we are specialists in preparing our students to successfully pass the most demanded international certifications.",
         p2: "We train you with realistic mock exams, exam strategy and focused Cambridge preparation. Our affiliation with Exams Levante, Platinum authorised exam centre ES850, connects that preparation with the official exam pathway. We don't just teach you English; we teach you how to pass.",

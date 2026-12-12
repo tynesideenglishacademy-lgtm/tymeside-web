@@ -28,9 +28,9 @@ import { updateGoogleAnalytics } from './lib/googleAnalytics'
 // Split out so a visitor landing on the marketing page never downloads them.
 const LevelTest = lazy(() => import('./components/LevelTest'))
 
-// A campaign landing: nobody arrives here from the home page, so it has no
-// business sitting in the main bundle everyone else downloads.
+// Keep exam campaign and course pages out of the home page bundle.
 const AptisOposiciones = lazy(() => import('./components/AptisOposiciones'))
+const ExamCourses = lazy(() => import('./components/ExamCourses'))
 
 // Same reasoning: a B2B / FUNDAE landing linked from the Services block, not
 // somewhere a general visitor lands, so it stays out of the main bundle.
@@ -110,6 +110,11 @@ function App() {
         <Route path="/cookies" element={<LegalPage slug="cookies" />} />
         <Route path="/alumnos" element={<StudentAreaErrorBoundary><Suspense fallback={<div className="route-loading" />}><StudentArea /></Suspense></StudentAreaErrorBoundary>} />
         {StudentLibraryPreview && <Route path="/alumnos-preview" element={<Suspense fallback={<div className="route-loading" />}><StudentLibraryPreview /></Suspense>} />}
+        <Route path="/examenes-ingles" element={<Suspense fallback={<div className="route-loading" />}><ExamCourses slug="examenes-ingles" /></Suspense>} />
+        <Route path="/cambridge-c2-murcia" element={<Suspense fallback={<div className="route-loading" />}><ExamCourses slug="cambridge-c2-murcia" /></Suspense>} />
+        <Route path="/languagecert-murcia" element={<Suspense fallback={<div className="route-loading" />}><ExamCourses slug="languagecert-murcia" /></Suspense>} />
+        <Route path="/ielts-murcia" element={<Suspense fallback={<div className="route-loading" />}><ExamCourses slug="ielts-murcia" /></Suspense>} />
+        <Route path="/que-certificado-de-ingles-necesito" element={<Suspense fallback={<div className="route-loading" />}><ExamCourses slug="que-certificado-de-ingles-necesito" /></Suspense>} />
         <Route path="/recursos" element={<Suspense fallback={<div className="route-loading" />}><ResourcesHub /></Suspense>} />
         <Route path="/podcast" element={<Suspense fallback={<div className="route-loading" />}><Podcast /></Suspense>} />
         <Route path="/examen-prueba-ingles" element={<Suspense fallback={<div className="route-loading" />}><PracticeExamLanding /></Suspense>} />

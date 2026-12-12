@@ -1,59 +1,35 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import GoogleRatingBadge from './GoogleRatingBadge';
 import Stars from './Stars';
 import { GOOGLE_RATING, GOOGLE_REVIEWS_URL, testimonials } from '../data/testimonials';
 import { submitLead } from '../lib/submitLead';
 import { Honeypot } from './Honeypot';
 import { trackEvent } from '../lib/analytics';
+import { enquiryContext } from '../lib/enquiryContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 
-/**
- * Landing for the APTIS intensive aimed at the 2027 teaching oposiciones.
- *
- * Deliberately NOT part of the home page and NOT in the nav: a landing works
- * because every element on it serves one visitor with one deadline. It is also
- * Spanish-only on purpose — the audience is candidates for a Spanish public
- * exam, so an EN toggle would only add a language nobody here will pick.
- *
- * The copy lives in the `copy` object below rather than in src/i18n.ts, so the
- * wording can be reworked in one place before it is worth translating.
- *
- * ---------------------------------------------------------------------------
- * PENDIENTE DE CONFIRMAR CON BEN antes de publicar. Nada de esto lo puedo
- * verificar yo, y en una landing de oposiciones un dato mal puesto es una
- * reclamación:
- *   - Qué convocatoria exactamente (cuerpo, fecha del BORM)
- *   - Qué nivel de APTIS piden y en qué modalidad (General / ESOL / for Teachers)
- *   - Fechas de inicio del intensivo y número de plazas
- *   - Duración, horas semanales, número de simulacros
- *   - Si sois centro examinador de APTIS o solo preparador
- * Los textos de abajo están redactados para no afirmar ninguno de esos puntos.
- * En cuanto los confirmes, se concretan — y concretar es lo que convierte.
- * ---------------------------------------------------------------------------
- */
-
 const copy = {
-  eyebrow: 'Oposiciones 2027 · Región de Murcia',
-  h1: 'Preparación APTIS para oposiciones 2027 en Murcia',
-  sub: 'Preparación centrada en el examen, en grupos reducidos y con la fecha de la convocatoria marcada en el calendario. Sin relleno: solo lo que puntúa.',
-  ctaPrimary: 'Reserva tu plaza',
+  eyebrow: 'Aptis ESOL · Puente Tocinos, Murcia',
+  h1: 'Preparación Aptis ESOL en Murcia',
+  sub: 'Consulta el intensivo en grupo reducido para acreditar inglés en una oposición, la universidad o el trabajo. Primero revisamos qué versión y nivel te pide tu entidad.',
+  ctaPrimary: 'Apúntate a la lista de interés',
   ctaSecondary: 'Hablar con nosotros',
   trust: 'Centro preparador Cambridge en Puente Tocinos, Murcia.',
 
-  whyTitle: 'Por qué APTIS para la oposición',
+  whyTitle: 'Qué revisar antes del examen',
   why: [
     {
-      title: 'Resultado rápido',
-      body: 'APTIS devuelve la calificación en pocos días, no en meses. Cuando lo que manda es el plazo de la convocatoria, esa diferencia lo decide todo.',
+      title: 'Plazos',
+      body: 'Comprueba cuándo recibirás los resultados y el último día para presentarlos.',
     },
     {
       title: 'Cuatro destrezas por separado',
       body: 'Reading, Listening, Writing y Speaking se evalúan de forma independiente, así que la preparación se concentra donde de verdad pierdes puntos.',
     },
     {
-      title: 'Convocatorias flexibles',
-      body: 'Se convoca con mucha más frecuencia que los exámenes de sesión fija, lo que permite encajar la fecha antes de que cierre el plazo.',
+      title: 'Modalidad y disponibilidad',
+      body: 'Consulta con el proveedor las fechas, la tasa de examen y cómo inscribirte.',
     },
   ],
 
@@ -62,7 +38,7 @@ const copy = {
     'Prueba de nivel inicial para situarte y fijar una fecha de examen realista.',
     'Grupos reducidos: la parte de Speaking no funciona en un aula llena.',
     'Simulacros con el formato y el cronómetro del examen real.',
-    'Corrección individual de Writing, que es donde se cae la mayoría.',
+    'Corrección individual de Writing y feedback de Speaking.',
     'Seguimiento del plazo de tu convocatoria, no solo del temario.',
   ],
 
@@ -88,31 +64,32 @@ const copy = {
 
   proofTitle: 'Lo que dicen nuestras familias',
 
-  formTitle: 'Reserva tu plaza',
-  formLead: 'Déjanos tus datos y te llamamos para hacer la prueba de nivel y fijar tu calendario hasta el examen.',
+  formTitle: 'Apúntate a la lista de interés',
+  formLead: 'Déjanos tus datos para recibir información sobre el inicio, el horario, las horas, los simulacros y el precio del curso cuando se confirmen. La tasa del examen se indicará por separado.',
   formOkTitle: 'Recibido',
-  formOkBody: 'Te llamamos en menos de 24 h para concretar la prueba de nivel.',
+  formOkBody: 'Hemos recibido tu consulta. Te contactaremos para orientarte sobre el examen y la preparación.',
   formError: 'No hemos podido enviar tus datos. Vuelve a intentarlo o llámanos al 605 661 212.',
 };
 
-const PAGE_TITLE = 'APTIS para oposiciones 2027 en Murcia | Tyneside';
+const PAGE_TITLE = 'Aptis ESOL en Murcia | Tyneside';
 const PAGE_DESC =
-  'Preparación APTIS para oposiciones 2027 en Murcia. Curso intensivo con grupos reducidos, simulacros y corrección individual de Writing.';
+  'Preparación Aptis ESOL en Murcia. Curso intensivo con grupos reducidos, simulacros y corrección individual de Writing.';
 
 const AptisOposiciones = () => {
+  const { search } = useLocation();
   // index.html carries the home page's title and description. Without this the
   // landing shows up in a search result, or in an ad preview, describing a
   // general English academy instead of the thing the visitor clicked on.
   usePageMeta({ title: PAGE_TITLE, description: PAGE_DESC, path: '/aptis-oposiciones' });
 
-  const [form, setForm] = useState({ name: '', phone: '', email: '', website: '', gdpr: false });
+  const [form, setForm] = useState({ name: '', phone: '', email: '', message: '', website: '', gdpr: false });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.phone || !form.email || !form.gdpr) return;
+    if (sending || !form.name || !form.phone || !form.email || !form.gdpr) return;
 
     setSending(true);
     setFailed(false);
@@ -125,7 +102,7 @@ const AptisOposiciones = () => {
         name: form.name,
         phone: form.phone,
         email: form.email,
-        notes: 'Solicitud de información desde la landing de oposiciones.',
+        notes: ['Curso o servicio: Aptis ESOL', ...enquiryContext(search, '/aptis-oposiciones').notes, form.message.trim().slice(0, 1200)].filter(Boolean).join('\n'),
         website: form.website
       });
 
@@ -168,7 +145,7 @@ const AptisOposiciones = () => {
 
   return (
     <>
-      <a href="#reserva" className="skip-link">Ir al formulario de reserva</a>
+      <a href="#reserva" className="skip-link">Ir al formulario de consulta</a>
 
       {/* Hero ------------------------------------------------------------ */}
       <header style={{
@@ -480,6 +457,14 @@ const AptisOposiciones = () => {
                     onChange={e => setForm({ ...form, email: e.target.value })}
                     style={field}
                   />
+                </label>
+
+                <label style={label}>
+                  ¿Para qué necesitas el certificado?
+                  <textarea name="message" rows={4} maxLength={1200} value={form.message}
+                    onChange={event => setForm({ ...form, message: event.target.value })}
+                    placeholder="Finalidad, entidad, fecha límite, nivel exigido y nivel actual"
+                    style={field} />
                 </label>
 
                 <label style={{ display: 'flex', gap: '0.7rem', alignItems: 'flex-start', fontSize: '0.9rem', lineHeight: 1.6, color: 'var(--color-ink-muted)' }}>

@@ -45,4 +45,26 @@ Publica un vídeo corto a la semana. Graba con profesorado o recorta un episodio
 
 Usa una fila por semana, examen y fuente en el CRM o en un registro interno. Registra consultas cualificadas, pruebas iniciales reservadas, matrículas pagadas, plazas disponibles, ingresos y costes directos. Una consulta está cualificada cuando constan el objetivo, el plazo y la cualificación requerida o pendiente de verificar. Cuenta cada contacto una vez por examen. Calcula ocupación como matrículas pagadas divididas por plazas y contribución como ingresos menos costes directos. Cuando tengas resultados completos, prepara una tabla agregada por examen y periodo con el número de presentados y cuántos alcanzaron el umbral indicado.
 
-Tras el piloto, valora adultos por la mañana a partir de horarios solicitados. Para Newcastle, reúne de IH Newcastle las fechas, edades, precio, inclusiones y condiciones antes de actualizar la oferta. Para colegios, prepara el dossier 2026/27 para las AMPAs de la zona. Para empresas, reúne un caso real con autorización para publicar los datos acordados y explica cómo se aplica FUNDAE.
+Tras el piloto, valora adultos por la mañana a partir de horarios solicitados. Para Newcastle, confirma con el nuevo proveedor el destino, las fechas, edades, precio, inclusiones y condiciones antes de actualizar la oferta. Para colegios, prepara el dossier 2026/27 para las AMPAs de la zona. Para empresas, reúne un caso real con autorización para publicar los datos acordados y explica cómo se aplica FUNDAE.
+
+## Web pública y recursos
+
+Publicar las tarifas confirmadas y horarios vigentes de los grupos de precio fijo. Para cada curso indicar euros y periodo de cobro, horas, matrícula, materiales, simulacros y correcciones incluidos. Mostrar aparte la tasa oficial y aclarar los cargos obligatorios. Para cursos a medida y empresas, explicar los factores de precio y ofrecer presupuesto. Revisar la ficha cuando cambie la edición. Comparar ofertas por coste total y horas, teniendo en cuenta que CESI publica precios trimestrales.
+
+La portada reúne la prueba gratuita, el simulacro CEFR, las actividades originales, el pódcast y el acceso de alumnos. Usar enlaces directos a los canales confirmados y añadir episodios concretos con enlaces de escucha y texto propio cuando estén listos. El banco, la Biblioteca Cambridge y los datos del alumno se consultan desde el área autenticada. Antes de promocionar el enlace directo al LMS, comprobar en producción que una sesión anónima no puede leer materiales privados y que dos cuentas de prueba no pueden acceder a cursos, expedientes ni archivos de la otra. Verificar los enlaces de archivos y resultados tras cerrar sesión. Una pantalla de acceso por sí sola no prueba la autorización del servidor.
+
+## Sustitución del proveedor de Newcastle
+
+International House Newcastle ha cerrado según la academia. Mantener el destino y el proveedor pendientes de confirmación en las páginas públicas y en el dossier. Candidatos revisados el 12 de diciembre de 2026.
+
+- Newcastle primero. [Newcastle College, equipo internacional](https://www.ncl-coll.ac.uk/study-areas/international/) es un contacto local para consultar un grupo a medida. Su página describe admisión internacional. Hay que confirmar que acepte grupos juveniles de corta duración, con alojamiento y programa de actividades. [English UK North](https://englishuknorth.com/member/) sigue mostrando a IH como su miembro de Newcastle y es otra vía para pedir referencias actualizadas.
+- Alternativa cercana. [Melton College, York](https://www.melton-college.co.uk/) anuncia cursos junior y alojamiento. Solicitar fechas de 2027, edades, capacidad, traslados y presupuesto de grupo. York sería la base. Una excursión a Newcastle depende del proveedor.
+- Alternativa residencial con fechas. [Oxford International Juniors, Edinburgh Napier](https://www.oxfordinternationaljuniors.com/centres/edinburgh-napier/) anuncia alojamiento residencial y turnos de junio y julio de 2027. Confirmar edades, cupo, precio y vuelos para el grupo.
+
+Solicitar a los candidatos el precio total por alumno, horas de clase, supervisión y alojamiento, traslados, excursiones, condiciones para acompañantes, asistencia de emergencia, seguro, depósito y cancelación. Verificar acreditación vigente para la sede y el programa, además de las condiciones de protección de menores. Abrir la oferta pública cuando estén confirmados el operador, destino, fechas, edades, precio e inclusiones.
+
+## Orden de trabajo P1–P10
+
+- **P1–P4.** Posicionar Cambridge C2 en Puente Tocinos. Dar al pódcast presencia en portada. Publicar precios confirmados y explicar la inscripción oficial, incluidos centros, fechas y plazos verificados. Publicar resultados agregados cuando exista un recuento completo.
+- **P5–P7.** Pilotar Aptis, abrir consultas individuales de LanguageCert e IELTS, reutilizar un fragmento semanal en vídeo y ampliar los recursos públicos con materiales propios. Dar visibilidad a las clases de speaking y dejar sus materiales docentes en el editorial.
+- **P8–P10.** Evaluar el nuevo proveedor de inmersión, desarrollar casos reales de FUNDAE y preparar propuestas para AMPAs y un grupo de adultos por la mañana según la demanda.

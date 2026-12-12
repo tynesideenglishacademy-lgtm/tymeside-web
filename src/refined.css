@@ -1329,3 +1329,19 @@ html.cookie-notice-visible {
   .exam-options-grid h3 { margin-top: 0; }
   .exam-options-grid p { min-height: 0; }
 }
+
+.homepage-learning-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.homepage-learning-links article {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: .75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid currentColor;
+}

@@ -9,6 +9,14 @@ const platforms = [
   { name: 'Amazon Music', url: 'https://music.amazon.com/podcasts/b27fc0ba-e707-463b-8d14-8f10fe76e937/tyneside-english-academy' },
 ];
 
+const episodes = [
+  { title: 'There is / There are: Describing Your World', level: 'A2', id: '6RnaK6JsEB1QL5ko3voyBb' },
+  { title: 'Question Words: Who, What, Where, When, Why, How', level: 'A2', id: '7LyZ2pYvPKfHwB34bY9bG' },
+  { title: 'Polite requests and offers: can / could / would / will', level: 'A2', id: '3iyqiz3A8MOHV4OkxjYi1V' },
+  { title: 'First and Second Conditionals (A2–B1)', level: 'A2–B1', id: '5oUj3GyRlUPgWKhmVKMotm' },
+  { title: 'Present Perfect vs Past Simple (B1): Which one?', level: 'B1', id: '2SjQcw25WqngsKz6i1bp7X' },
+];
+
 export default function Podcast() {
   const { i18n } = useTranslation();
   const english = i18n.resolvedLanguage?.startsWith('en');
@@ -44,6 +52,27 @@ export default function Podcast() {
             </div>
           </div>
         </header>
+        <section className="resources-path" aria-labelledby="podcast-episodes">
+          <div className="container">
+            <div className="resources-section-intro">
+              <h2 id="podcast-episodes">{english ? 'Choose an episode by level' : 'Elige un episodio por nivel'}</h2>
+            </div>
+            <div className="resources-level-list">
+              {episodes.map(({ title, level, id }) => (
+                <article key={id}>
+                  <span>{level}</span>
+                  <h3 lang="en">{title}</h3>
+                  <a href={`https://open.spotify.com/episode/${id}`} aria-label={`${english ? 'Listen to' : 'Escuchar'} ${title}`}>
+                    {english ? 'Listen on Spotify' : 'Escuchar en Spotify'} ↗
+                  </a>
+                </article>
+              ))}
+            </div>
+            <Link to="/clases-speaking" className="resources-inline-link">
+              {english ? 'Explore speaking classes' : 'Conoce las clases de speaking'} →
+            </Link>
+          </div>
+        </section>
       </main>
       <Footer />
     </>

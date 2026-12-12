@@ -200,6 +200,12 @@ const AptisOposiciones = () => {
             <a href="tel:+34605661212" className="btn-secondary">{copy.ctaSecondary}</a>
           </div>
 
+          <p>
+            <a href="https://www.britishcouncil.es/examenes/aptis/fechas-precio-lugares" className="text-link">
+              Consulta fechas, sedes y tasas oficiales del examen →
+            </a>
+          </p>
+
           {/* The only number above the fold a candidate can check for
               themselves. Everything else on this page is us describing us. */}
           <div style={{

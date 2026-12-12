@@ -3,8 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Navigation from './Navigation';
 import Footer from './Footer';
-import { examCourses } from '../content/examCourses';
-import { ExamPractice } from './ExamCourses';
+import { EXAM_INTEREST, examCourses } from '../content/examCourses';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 type LevelResource = {
@@ -104,10 +103,15 @@ const ResourcesHub = () => {
         <section id="exam-practice" className="resources-tools" aria-labelledby="exam-practice-title">
           <div className="container">
             <div className="resources-section-intro resources-section-intro-light">
-              <h2 id="exam-practice-title">{english ? 'Original exam preparation exercises' : 'Ejercicios originales de preparación'}</h2>
+              <h2 id="exam-practice-title">{english ? 'Resources from exam providers' : 'Recursos de los proveedores de exámenes'}</h2>
             </div>
             <div className="resources-tool-grid exam-options-grid">
-              {(Object.keys(examCourses) as Array<keyof typeof examCourses>).map(slug => <ExamPractice key={slug} slug={slug} english={english} />)}
+              {(Object.keys(examCourses) as Array<keyof typeof examCourses>).map(slug => (
+                <article key={slug} id={`practica-${slug}`}>
+                  <h3>{EXAM_INTEREST[slug]}</h3>
+                  <a href={examCourses[slug].official}>{english ? 'Visit exam provider' : 'Visita al proveedor del examen'} →</a>
+                </article>
+              ))}
             </div>
           </div>
         </section>

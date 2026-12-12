@@ -54,11 +54,7 @@ const TripsCamps = () => {
 
             <div className="trips-partner-note">
               <p style={{ fontSize: '1.05rem', lineHeight: 1.7, color: 'var(--color-ink-muted)' }}>
-                {t('trips.p2')}<br/>
-                <a href="https://www.ihnewcastle.com/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-gold-ink)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.5rem' }}>
-                  <span>International House Newcastle</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
-                </a>
+                {t('trips.p2')}
               </p>
             </div>
 

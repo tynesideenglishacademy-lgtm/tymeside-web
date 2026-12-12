@@ -7,10 +7,11 @@ import { trackEvent } from '../lib/analytics';
 import { CONSENT_CHANGED_EVENT, readPreferences, allowMap } from '../lib/consent';
 import SectionHeader from './SectionHeader';
 import { RequiredMark } from './RequiredMark';
+import { EXAM_INTEREST } from '../content/examCourses';
 import { enquiryContext, selectedInterest } from '../lib/enquiryContext';
 
 const Contact = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const location = useLocation();
   const [formData, setFormData] = useState({
     name: '',
@@ -27,6 +28,9 @@ const Contact = () => {
     course: '',
     gdpr: false
   });
+
+  const isExamEnquiry = Object.values(EXAM_INTEREST).some(interest => interest === formData.course);
+  const english = i18n.resolvedLanguage?.startsWith('en');
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -244,6 +248,9 @@ const Contact = () => {
                     <option value="YLE Primaria (6-12 años)">{t('contact.courses.yle612')}</option>
                     <option value="Cambridge Adolescentes (ESO/Bachillerato)">{t('contact.courses.teens')}</option>
                     <option value="Cambridge Adultos (B1, B2, C1, C2)">{t('contact.courses.adults')}</option>
+                    {Object.entries(EXAM_INTEREST).map(([slug, interest]) => (
+                      <option key={slug} value={interest}>{english && slug === 'examenes-ingles' ? 'English certificate advice' : interest}</option>
+                    ))}
                     <option value="Clases de conversación">{t('courses.speaking_title')}</option>
                     <option value="Cursos intensivos">{t('courses.intensive_title')}</option>
                     <option value="FUNDAE / Formación Empresas">{t('contact.courses.fundae')}</option>
@@ -280,7 +287,9 @@ const Contact = () => {
                     onChange={handleChange}
                     maxLength={1200}
                     rows={4}
-                    placeholder={t('contact.form_message_placeholder')}
+                    placeholder={isExamEnquiry
+                      ? (english ? 'Purpose, institution, deadline, required score, and current level' : 'Finalidad, entidad, fecha límite, nivel o puntuación exigidos y nivel actual')
+                      : t('contact.form_message_placeholder')}
                     className="premium-input"
                     style={{ resize: 'vertical', minHeight: '7rem' }}
                   />

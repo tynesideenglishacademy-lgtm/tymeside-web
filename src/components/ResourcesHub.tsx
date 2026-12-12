@@ -1,7 +1,10 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Navigation from './Navigation';
 import Footer from './Footer';
+import { examCourses } from '../content/examCourses';
+import { ExamPractice } from './ExamCourses';
 import { usePageMeta } from '../hooks/usePageMeta';
 
 type LevelResource = {
@@ -22,6 +25,13 @@ const levels: LevelResource[] = [
 
 const ResourcesHub = () => {
   const { i18n } = useTranslation();
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash === '#exam-practice' || hash.startsWith('#practica-')) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    }
+  }, [hash]);
   const english = i18n.resolvedLanguage?.startsWith('en');
 
   usePageMeta({
@@ -88,6 +98,16 @@ const ResourcesHub = () => {
               <article><span>01</span><h3>{english ? 'Quick level test' : 'Prueba de nivel rápida'}</h3><p>{english ? 'A short adaptive check to orient your next step.' : 'Una evaluación adaptativa breve para orientar tu siguiente paso.'}</p><Link to="/level-test">{english ? 'Start the test' : 'Empezar el test'} →</Link></article>
               <article><span>02</span><h3>{english ? 'Full free exam' : 'Examen completo gratuito'}</h3><p>{english ? 'Reading, Use of English, Listening and Writing with a CEFR result.' : 'Reading, Use of English, Listening y Writing con resultado CEFR.'}</p><Link to="/examen-prueba-ingles">{english ? 'Try the exam' : 'Hacer el examen'} →</Link></article>
               <article><span>03</span><h3>{english ? 'Student library' : 'Biblioteca de alumnos'}</h3><p>{english ? 'Exam bank, writing guides, collocations and worksheets reserved for enrolled students.' : 'Banco de exámenes, guías de writing, collocations y fichas reservadas para alumnos matriculados.'}</p><Link reloadDocument to="/alumnos">{english ? 'Sign in' : 'Iniciar sesión'} →</Link></article>
+            </div>
+          </div>
+        </section>
+        <section id="exam-practice" className="resources-tools" aria-labelledby="exam-practice-title">
+          <div className="container">
+            <div className="resources-section-intro resources-section-intro-light">
+              <h2 id="exam-practice-title">{english ? 'Original exam preparation exercises' : 'Ejercicios originales de preparación'}</h2>
+            </div>
+            <div className="resources-tool-grid exam-options-grid">
+              {(Object.keys(examCourses) as Array<keyof typeof examCourses>).map(slug => <ExamPractice key={slug} slug={slug} english={english} />)}
             </div>
           </div>
         </section>

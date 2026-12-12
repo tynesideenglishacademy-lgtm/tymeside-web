@@ -19,3 +19,16 @@ test('unrecognised interest and landing cannot become arbitrary form or event va
   assert.equal(enquiryContext('', '/empresas').landing, '/empresas');
   assert.ok(enquiryContext(`?utm_campaign=${'x'.repeat(1000)}`).notes.at(-1)!.length < 100);
 });
+
+test('exam enquiries preserve the selected qualification and the guide origin', () => {
+  const url = new URL(serviceContactUrl('ielts-murcia', '?utm_source=youtube', '/ielts-murcia'), 'https://example.test');
+  assert.equal(selectedInterest(url.search), 'IELTS Academic');
+  assert.deepEqual(enquiryContext(url.search), {
+    landing: '/ielts-murcia',
+    notes: ['Página de origen: /ielts-murcia', 'utm_source: youtube'],
+  });
+  const guide = new URL(serviceContactUrl('examenes-ingles', '', '/que-certificado-de-ingles-necesito'), 'https://example.test');
+  assert.equal(selectedInterest(guide.search), 'Orientación sobre certificados de inglés');
+  assert.equal(enquiryContext(guide.search).landing, '/que-certificado-de-ingles-necesito');
+  assert.equal(enquiryContext('', '/aptis-oposiciones').landing, '/aptis-oposiciones');
+});

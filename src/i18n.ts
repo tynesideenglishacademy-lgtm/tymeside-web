@@ -96,6 +96,7 @@ const resources = {
         label: "Claves del éxito"
       },
       examprep: {
+        courses_link: "Ver preparación de exámenes",
         title: "Acredita tu Nivel: Preparación de Exámenes Oficiales",
         p1: "Tu esfuerzo merece reconocimiento oficial. En Tyneside English Academy somos especialistas en preparar a nuestros alumnos para superar con éxito las certificaciones internacionales más demandadas.",
         p2: "Te entrenamos con simulacros reales, estrategias de examen y refuerzo específico para Cambridge. Además, nuestra afiliación con Exams Levante, centro examinador Platinum ES850, conecta la preparación con la convocatoria oficial. No solo te enseñamos inglés; te enseñamos a aprobar.",
@@ -204,12 +205,12 @@ const resources = {
       trips: {
         title: "Inmersión Total: Viajes y Campamentos",
         p1: "La verdadera asimilación de un idioma ocurre cuando lo vives.",
-        p2: "En colaboración directa con International House Newcastle, desarrollamos campamentos de verano (Summer Camps) y viajes de inmersión lingüística en el extranjero diseñados para vivir el idioma.",
-        p3: "Una oportunidad única para conectar con la herencia británica, hacer amigos y practicar el inglés 24/7 en un entorno estimulante y supervisado.",
+        p2: "Estamos preparando una nueva propuesta de inmersión en el Reino Unido. El centro, el destino y las fechas están pendientes de confirmación.",
+        p3: "Cuéntanos la edad, el nivel y las fechas que te interesan para recibir información sobre el próximo programa.",
         label: "Experiencias internacionales",
         heritage_label: "El idioma, en su contexto",
         heritage_title: "Descubre el patrimonio del noreste de Inglaterra",
-        heritage_desc: "Newcastle es el punto de partida para conocer una región de puentes, castillos, costa y cultura contemporánea. Estas experiencias culturales dan sentido al inglés aprendido en clase y forman parte de las oportunidades de inmersión que ofrecemos a nuestros alumnos.",
+        heritage_desc: "Newcastle es el punto de partida para conocer una región de puentes, castillos, costa y cultura contemporánea. Esta región inspira nuestras propuestas de inmersión y las historias de Tyneside Talks.",
         heritage_city: "Historia en el centro de Newcastle",
         heritage_icon: "El icono del noreste",
         heritage_coast: "Castillos y costa de Northumberland",
@@ -481,6 +482,7 @@ const resources = {
         label: "Keys to success"
       },
       examprep: {
+        courses_link: "Explore exam preparation",
         title: "Certify Your Level: Official Exam Preparation",
         p1: "Your effort deserves official recognition. At Tyneside English Academy, we are specialists in preparing our students to successfully pass the most demanded international certifications.",
         p2: "We train you with realistic mock exams, exam strategy and focused Cambridge preparation. Our affiliation with Exams Levante, Platinum authorised exam centre ES850, connects that preparation with the official exam pathway. We don't just teach you English; we teach you how to pass.",
@@ -589,12 +591,12 @@ const resources = {
       trips: {
         title: "Total Immersion: Trips and Camps",
         p1: "The true assimilation of a language happens when you live it.",
-        p2: "In direct collaboration with International House Newcastle, we develop Summer Camps and language immersion trips abroad designed to experience the language.",
-        p3: "A unique opportunity to connect with British heritage, make friends, and practice English 24/7 in a stimulating and supervised environment.",
+        p2: "We are preparing a new UK immersion programme. The provider, destination and dates are awaiting confirmation.",
+        p3: "Tell us the learner’s age, level and preferred dates if you would like to hear about the next programme.",
         label: "International experiences",
         heritage_label: "Language in context",
         heritage_title: "Discover the heritage of North East England",
-        heritage_desc: "Newcastle is the starting point for a region of bridges, castles, coastline and contemporary culture. These cultural experiences give real context to classroom English and form part of the immersion opportunities we offer our students.",
+        heritage_desc: "Newcastle is the starting point for a region of bridges, castles, coastline and contemporary culture. The region inspires our immersion plans and the stories we share on Tyneside Talks.",
         heritage_city: "History in central Newcastle",
         heritage_icon: "The icon of the North East",
         heritage_coast: "Northumberland castles and coast",

@@ -5,7 +5,7 @@ import Footer from './Footer';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { serviceContactUrl } from '../lib/enquiryContext';
 
-export type ServiceSlug = 'colegios' | 'one-to-one' | 'traduccion' | 'newcastle';
+export type ServiceSlug = 'colegios' | 'one-to-one' | 'traduccion' | 'newcastle' | 'clases-speaking';
 
 type ServiceCopy = {
   eyebrow: string;
@@ -25,6 +25,40 @@ type ServiceCopy = {
 };
 
 const COPY: Record<ServiceSlug, { es: ServiceCopy; en: ServiceCopy }> = {
+  'clases-speaking': {
+    es: {
+      eyebrow: 'Conversación en inglés · Puente Tocinos',
+      title: 'Clases de speaking en Murcia',
+      intro: 'Practica inglés hablado con un objetivo en cada sesión. Trabaja desde conversaciones cotidianas hasta debates avanzados y vuelve a intentar la tarea con feedback del profesor.',
+      image: '/img/speaking-v2-960.webp',
+      imageAlt: 'Clase de conversación en Tyneside',
+      highlights: [
+        { title: 'A2 · Situaciones cotidianas', text: 'Haz preguntas, confirma información y pide aclaraciones en conversaciones de compras, viajes y planes.' },
+        { title: 'B1–B2 · Conversaciones y decisiones', text: 'Cuenta experiencias, compara opciones y negocia acuerdos con ejemplos y preguntas de seguimiento.' },
+        { title: 'C1–C2 · Matiz y debate', text: 'Agrupa argumentos, responde a objeciones y ajusta tu registro al interlocutor.' },
+      ],
+      processTitle: 'Así se trabaja en clase',
+      process: ['Activamos el vocabulario con un modelo breve.', 'Practicamos en parejas con roles y un objetivo concreto.', 'El profesor da feedback sobre interacción, claridad y pronunciación.', 'Repetimos la tarea con un reto nuevo para aplicar las correcciones.'],
+      ctaTitle: 'Consulta qué grupo encaja contigo',
+      ctaText: 'Cuéntanos tu nivel, qué situaciones quieres practicar y cuándo puedes asistir. Te orientamos sobre el grupo y la disponibilidad.',
+    },
+    en: {
+      eyebrow: 'English conversation · Puente Tocinos',
+      title: 'English speaking classes in Murcia',
+      intro: 'Practise spoken English with a clear goal in each lesson. Work on everyday conversations or advanced discussion, then try the task again with feedback from your teacher.',
+      image: '/img/speaking-v2-960.webp',
+      imageAlt: 'A conversation class at Tyneside',
+      highlights: [
+        { title: 'A2 · Everyday situations', text: 'Ask questions, confirm details and ask for clarification when shopping, travelling or making plans.' },
+        { title: 'B1–B2 · Conversations and decisions', text: 'Tell stories, compare options and negotiate decisions with examples and follow-up questions.' },
+        { title: 'C1–C2 · Nuance and debate', text: 'Bring arguments together, respond to objections and adapt your register to your audience.' },
+      ],
+      processTitle: 'What happens in a lesson',
+      process: ['Start with useful language and a short model.', 'Practise in pairs with roles and a clear outcome.', 'Get teacher feedback on interaction, clarity and pronunciation.', 'Repeat the task with a new constraint and apply the feedback.'],
+      ctaTitle: 'Find the right speaking group',
+      ctaText: 'Tell us your level, which situations you want to practise and when you can attend. We will advise on group fit and availability.',
+    },
+  },
   colegios: {
     es: {
       eyebrow: 'Colegios y AMPAS',
@@ -136,14 +170,14 @@ const COPY: Record<ServiceSlug, { es: ServiceCopy; en: ServiceCopy }> = {
   newcastle: {
     es: {
       eyebrow: 'Inmersión en el Reino Unido',
-      title: 'Aprende inglés viviéndolo en Newcastle',
-      intro: 'Experiencias lingüísticas en colaboración con International House Newcastle que combinan clases, convivencia y el patrimonio del noreste de Inglaterra.',
+      title: 'Inmersión en inglés en el Reino Unido',
+      intro: 'Estamos preparando el próximo programa de inmersión. Confirmaremos el centro, el destino, las fechas y el precio antes de abrir las reservas.',
       image: '/img/newcastle-quayside-1440.webp',
       imageAlt: 'Puente Tyne y Quayside de Newcastle al atardecer',
       highlights: [
-        { title: 'Centro colaborador', text: 'Programas conectados con International House Newcastle y acompañamiento desde Murcia.' },
+        { title: 'Programa en preparación', text: 'Consulta las edades y fechas que te interesan y recibe información cuando se confirme el programa.' },
         { title: 'Idioma en contexto', text: 'Clases y vida cotidiana convierten el inglés en una herramienta real, no solo académica.' },
-        { title: 'Cultura del noreste', text: 'Newcastle, sus puentes, castillos, costa y patrimonio forman parte de la experiencia.' },
+        { title: 'Cultura del noreste', text: 'Los puentes, castillos y paisajes del noreste inspiran la identidad de Tyneside.' },
       ],
       processTitle: 'Antes de viajar',
       process: ['Consulta de edad, nivel y fechas.', 'Presentación del programa disponible.', 'Reunión informativa para familias.', 'Preparación lingüística y documentación previa.'],
@@ -152,18 +186,18 @@ const COPY: Record<ServiceSlug, { es: ServiceCopy; en: ServiceCopy }> = {
     },
     en: {
       eyebrow: 'UK immersion',
-      title: 'Learn English by living it in Newcastle',
-      intro: 'Language experiences with International House Newcastle combining lessons, daily life and the heritage of North East England.',
+      title: 'English immersion in the UK',
+      intro: 'We are preparing the next immersion programme. We will confirm the provider, destination, dates and price before booking opens.',
       image: '/img/newcastle-quayside-1440.webp',
       imageAlt: 'Tyne Bridge and Newcastle Quayside at sunset',
       highlights: [
-        { title: 'Partner school', text: 'Programmes connected with International House Newcastle and guidance from Murcia.' },
+        { title: 'Programme in development', text: 'Share the age and dates that suit you and hear from us when the programme is confirmed.' },
         { title: 'Language in context', text: 'Lessons and everyday life turn English into a practical tool, not only an academic subject.' },
-        { title: 'North East culture', text: 'Newcastle, its bridges, castles, coast and heritage all form part of the experience.' },
+        { title: 'North East culture', text: 'The bridges, castles and coastline of North East England are part of Tyneside’s identity.' },
       ],
       processTitle: 'Before travelling',
       process: ['Tell us the student age, level and dates.', 'Review the available programme.', 'Attend the family information meeting.', 'Complete language and document preparation.'],
-      ctaTitle: 'Ask about the next Newcastle experience',
+      ctaTitle: 'Ask about the next immersion programme',
       ctaText: 'Tell us the student age and approximate level and we will contact you when dates and places are available.',
     },
   },
@@ -196,7 +230,11 @@ const ServiceLanding = ({ slug }: { slug: ServiceSlug }) => {
             <p>{copy.intro}</p>
             <div className="service-page-actions">
               <Link className="btn-gold" to={contactUrl} rel="nofollow">{language === 'es' ? 'Solicitar información' : 'Request information'}</Link>
-              <Link className="service-page-back" to="/#services">{language === 'es' ? 'Ver todos los servicios' : 'View all services'}</Link>
+              <Link className="service-page-back" to={slug === 'clases-speaking' ? '/#courses' : '/#services'}>
+                {slug === 'clases-speaking'
+                  ? (language === 'es' ? 'Ver todos los cursos' : 'View all courses')
+                  : (language === 'es' ? 'Ver todos los servicios' : 'View all services')}
+              </Link>
             </div>
           </div>
         </header>

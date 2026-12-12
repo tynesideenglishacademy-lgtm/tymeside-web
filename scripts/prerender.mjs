@@ -48,6 +48,7 @@ export const ROUTES = [
   '/ielts-murcia',
   '/que-certificado-de-ingles-necesito',
   '/empresas',
+  '/clases-speaking',
   '/colegios',
   '/one-to-one',
   '/traduccion',

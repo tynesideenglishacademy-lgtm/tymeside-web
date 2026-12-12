@@ -9,7 +9,7 @@ const Courses = () => {
     { id: 'young-learners-primaria', titleKey: 'courses.yl_title', descKey: 'courses.yl_desc', image: 'primary-v2', interest: 'YLE Primaria (6-12 años)' },
     { id: 'adolescents-secundaria', titleKey: 'courses.adolescents_title', descKey: 'courses.adolescents_desc', image: 'teens-v2', interest: 'Cambridge Adolescentes (ESO/Bachillerato)' },
     { id: 'adult-courses', titleKey: 'courses.adults_title', descKey: 'courses.adults_desc', image: 'adults-v2', interest: 'Cambridge Adultos (B1, B2, C1, C2)' },
-    { id: 'speaking-classes', titleKey: 'courses.speaking_title', descKey: 'courses.speaking_desc', image: 'speaking-v2', interest: 'Clases de conversación' },
+    { id: 'speaking-classes', titleKey: 'courses.speaking_title', descKey: 'courses.speaking_desc', image: 'speaking-v2', route: '/clases-speaking' },
     { id: 'intensive-courses', titleKey: 'courses.intensive_title', descKey: 'courses.intensive_desc', image: 'intensive-v2', interest: 'Cursos intensivos' }
   ];
 
@@ -36,9 +36,9 @@ const Courses = () => {
                 <h3>{t(course.titleKey)}</h3>
                 <p>{t(course.descKey)}</p>
                 <Link
-                  to={`/?interest=${encodeURIComponent(course.interest)}#contact`}
+                  to={course.route ?? `/?interest=${encodeURIComponent(course.interest)}#contact`}
                   className="text-link"
-                  rel="nofollow"
+                  rel={course.route ? undefined : "nofollow"}
                   aria-label={`${t('courses.more')}: ${t(course.titleKey)}`}
                 >
                   {t('courses.more')}

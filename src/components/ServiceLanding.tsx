@@ -5,7 +5,7 @@ import Footer from './Footer';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { serviceContactUrl } from '../lib/enquiryContext';
 
-export type ServiceSlug = 'colegios' | 'one-to-one' | 'traduccion' | 'newcastle';
+export type ServiceSlug = 'colegios' | 'one-to-one' | 'traduccion' | 'newcastle' | 'clases-speaking';
 
 type ServiceCopy = {
   eyebrow: string;
@@ -25,6 +25,40 @@ type ServiceCopy = {
 };
 
 const COPY: Record<ServiceSlug, { es: ServiceCopy; en: ServiceCopy }> = {
+  'clases-speaking': {
+    es: {
+      eyebrow: 'Conversación en inglés · Puente Tocinos',
+      title: 'Clases de speaking en Murcia',
+      intro: 'Practica inglés hablado con un objetivo en cada sesión. Trabaja desde conversaciones cotidianas hasta debates avanzados y vuelve a intentar la tarea con feedback del profesor.',
+      image: '/img/speaking-v2-960.webp',
+      imageAlt: 'Clase de conversación en Tyneside',
+      highlights: [
+        { title: 'A2 · Situaciones cotidianas', text: 'Haz preguntas, confirma información y pide aclaraciones en conversaciones de compras, viajes y planes.' },
+        { title: 'B1–B2 · Conversaciones y decisiones', text: 'Cuenta experiencias, compara opciones y negocia acuerdos con ejemplos y preguntas de seguimiento.' },
+        { title: 'C1–C2 · Matiz y debate', text: 'Agrupa argumentos, responde a objeciones y ajusta tu registro al interlocutor.' },
+      ],
+      processTitle: 'Así se trabaja en clase',
+      process: ['Activamos el vocabulario con un modelo breve.', 'Practicamos en parejas con roles y un objetivo concreto.', 'El profesor da feedback sobre interacción, claridad y pronunciación.', 'Repetimos la tarea con un reto nuevo para aplicar las correcciones.'],
+      ctaTitle: 'Consulta qué grupo encaja contigo',
+      ctaText: 'Cuéntanos tu nivel, qué situaciones quieres practicar y cuándo puedes asistir. Te orientamos sobre el grupo y la disponibilidad.',
+    },
+    en: {
+      eyebrow: 'English conversation · Puente Tocinos',
+      title: 'English speaking classes in Murcia',
+      intro: 'Practise spoken English with a clear goal in each lesson. Work on everyday conversations or advanced discussion, then try the task again with feedback from your teacher.',
+      image: '/img/speaking-v2-960.webp',
+      imageAlt: 'A conversation class at Tyneside',
+      highlights: [
+        { title: 'A2 · Everyday situations', text: 'Ask questions, confirm details and ask for clarification when shopping, travelling or making plans.' },
+        { title: 'B1–B2 · Conversations and decisions', text: 'Tell stories, compare options and negotiate decisions with examples and follow-up questions.' },
+        { title: 'C1–C2 · Nuance and debate', text: 'Bring arguments together, respond to objections and adapt your register to your audience.' },
+      ],
+      processTitle: 'What happens in a lesson',
+      process: ['Start with useful language and a short model.', 'Practise in pairs with roles and a clear outcome.', 'Get teacher feedback on interaction, clarity and pronunciation.', 'Repeat the task with a new constraint and apply the feedback.'],
+      ctaTitle: 'Find the right speaking group',
+      ctaText: 'Tell us your level, which situations you want to practise and when you can attend. We will advise on group fit and availability.',
+    },
+  },
   colegios: {
     es: {
       eyebrow: 'Colegios y AMPAS',
@@ -196,7 +230,11 @@ const ServiceLanding = ({ slug }: { slug: ServiceSlug }) => {
             <p>{copy.intro}</p>
             <div className="service-page-actions">
               <Link className="btn-gold" to={contactUrl} rel="nofollow">{language === 'es' ? 'Solicitar información' : 'Request information'}</Link>
-              <Link className="service-page-back" to="/#services">{language === 'es' ? 'Ver todos los servicios' : 'View all services'}</Link>
+              <Link className="service-page-back" to={slug === 'clases-speaking' ? '/#courses' : '/#services'}>
+                {slug === 'clases-speaking'
+                  ? (language === 'es' ? 'Ver todos los cursos' : 'View all courses')
+                  : (language === 'es' ? 'Ver todos los servicios' : 'View all services')}
+              </Link>
             </div>
           </div>
         </header>

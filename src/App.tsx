@@ -134,6 +134,7 @@ function App() {
             </Suspense>
           }
         />
+        <Route path="/clases-speaking" element={<Suspense fallback={<div className="route-loading" />}><ServiceLanding slug="clases-speaking" /></Suspense>} />
         <Route path="/colegios" element={<Suspense fallback={<div className="route-loading" />}><ServiceLanding slug="colegios" /></Suspense>} />
         <Route path="/one-to-one" element={<Suspense fallback={<div className="route-loading" />}><ServiceLanding slug="one-to-one" /></Suspense>} />
         <Route path="/traduccion" element={<Suspense fallback={<div className="route-loading" />}><ServiceLanding slug="traduccion" /></Suspense>} />

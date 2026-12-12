@@ -1,6 +1,7 @@
 import { EXAM_INTEREST } from '../content/examCourses.ts';
 
 export const SERVICE_INTEREST = {
+  'clases-speaking': 'Clases de conversación',
   colegios: 'Servicios escolares y extraescolares',
   'one-to-one': 'Clases particulares One to One',
   traduccion: 'Traducción e interpretación',
@@ -10,7 +11,7 @@ export const SERVICE_INTEREST = {
 const COURSES = new Set<string>([
   ...Object.values(SERVICE_INTEREST), ...Object.values(EXAM_INTEREST), 'Tyneside Explorers (3-5 años)',
   'YLE Primaria (6-12 años)', 'Cambridge Adolescentes (ESO/Bachillerato)',
-  'Cambridge Adultos (B1, B2, C1, C2)', 'Clases de conversación',
+  'Cambridge Adultos (B1, B2, C1, C2)',
   'Cursos intensivos', 'FUNDAE / Formación Empresas', 'Trabaja con nosotros', 'Otro',
 ]);
 const CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'utm_campaign'] as const;

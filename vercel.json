@@ -30,6 +30,7 @@
     { "source": "/ielts-murcia", "destination": "/index.html" },
     { "source": "/que-certificado-de-ingles-necesito", "destination": "/index.html" },
     { "source": "/empresas", "destination": "/index.html" },
+    { "source": "/clases-speaking", "destination": "/index.html" },
     { "source": "/colegios", "destination": "/index.html" },
     { "source": "/one-to-one", "destination": "/index.html" },
     { "source": "/traduccion", "destination": "/index.html" },

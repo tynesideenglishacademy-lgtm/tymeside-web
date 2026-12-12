@@ -8,19 +8,6 @@ import Footer from './Footer';
 type ExamSlug = keyof typeof examCourses;
 type PageSlug = Exclude<ExamSlug, 'aptis-oposiciones'> | 'examenes-ingles' | 'que-certificado-de-ingles-necesito';
 
-export function ExamPractice({ slug, english }: { slug: ExamSlug; english?: boolean }) {
-  const exam = examCourses[slug];
-
-  return (
-    <article id={`practica-${slug}`}>
-      <h3>{EXAM_INTEREST[slug]}</h3>
-      <p lang="en">{exam.practice}</p>
-      {!english && <p>{exam.focus}</p>}
-      <a href={exam.official}>{english ? 'Exam provider resources' : 'Recursos del proveedor del examen'} →</a>
-    </article>
-  );
-}
-
 export default function ExamCourses({ slug }: { slug: PageSlug }) {
   const { search } = useLocation();
   const hub = slug === 'examenes-ingles';
@@ -82,8 +69,8 @@ export default function ExamCourses({ slug }: { slug: PageSlug }) {
               </div>
               <div className="resources-tool-grid">
                 <article><h3>Requisitos y nivel inicial</h3><p>Revisamos la titulación, el plazo y tu nivel actual para proponerte un plan.</p><Link to="/level-test">Haz la prueba de nivel →</Link></article>
-                <article><h3>Práctica y feedback</h3><p>Trabajamos con tareas cronometradas y correcciones individuales de expresión oral y escrita.</p><Link to={exam ? `/recursos#practica-${slug}` : "/recursos#exam-practice"}>Prueba un ejercicio →</Link></article>
-                <article><h3>Precio e inscripción</h3><p>En la propuesta te indicamos las horas, materiales, correcciones y simulacros incluidos, junto con la tarifa del curso y la tasa del examen por separado. Te orientamos para inscribirte con el proveedor oficial.</p><Link to={`/que-certificado-de-ingles-necesito${campaignQuery}`}>Consulta la guía de certificados →</Link></article>
+                <article><h3>Práctica y feedback</h3><p>Trabajamos con tareas cronometradas y correcciones individuales de expresión oral y escrita.</p><Link to={exam ? `/recursos#practica-${slug}` : "/recursos#exam-practice"}>Ver recursos oficiales →</Link></article>
+                <article><h3>Precio e inscripción</h3><p>En la propuesta detallamos las horas, materiales, correcciones y simulacros incluidos. La tasa del examen se abona por separado. Te orientamos para inscribirte con el proveedor oficial.</p><Link to={`/que-certificado-de-ingles-necesito${campaignQuery}`}>Consulta la guía de certificados →</Link></article>
               </div>
             </div>
           </section>

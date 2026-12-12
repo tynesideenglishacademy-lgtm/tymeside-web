@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Navigation from './Navigation';
 import Footer from './Footer';
-import { LEARNING_PORTAL_URL, STUDENT_EXAM_BANK_URL } from '../lib/enrolmentLinks';
+import { STUDENT_EXAM_BANK_URL } from '../lib/enrolmentLinks';
 import { supabase } from '../lib/supabaseClient';
 import { useStudentSession } from '../hooks/useStudentSession';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -109,7 +109,6 @@ const StudentArea = () => {
                 <p className="student-login-eyebrow">{t('student_area.private_access')}</p>
                 <h2 id="student-login-title">{t('student_area.login_title')}</h2>
                 <p>{t('student_area.login_desc')}</p>
-                <p><a className="text-link" href={LEARNING_PORTAL_URL}>{t('student_area.lms_open')}</a></p>
                 <form onSubmit={handleLogin} className="student-login-form">
                   <label>
                     <span>{t('student_area.email')}</span>
@@ -151,7 +150,6 @@ const StudentArea = () => {
                       <h3>{t('student_area.lms_title')}</h3>
                       <p>{t('student_area.lms_desc')}</p>
                     </div>
-                    <a href={LEARNING_PORTAL_URL} className="btn-editorial-primary" onClick={() => void trackActivity({ eventType: 'learning_portal_opened' })}>{t('student_area.lms_open')}</a>
                   </article>
                   <article className="student-module student-module-exams">
                     <div>

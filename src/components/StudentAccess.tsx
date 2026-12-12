@@ -13,8 +13,8 @@ const StudentAccess = () => {
           <article>
             <h3>{english ? 'Free English practice' : 'Practica gratis'}</h3>
             <p>{english
-              ? 'Find your level, try a full practice exam or use our exam exercises and guides.'
-              : 'Descubre tu nivel, haz un simulacro completo o practica con nuestros ejercicios y guías.'}</p>
+              ? 'Find your level, try a full practice exam or use exam preparation resources.'
+              : 'Descubre tu nivel, haz un simulacro completo o practica con los recursos de preparación.'}</p>
             <Link to="/level-test" className="text-link">{t('resources.test')}</Link>
             <Link to="/examen-prueba-ingles" className="text-link">{t('resources.practice_exam')}</Link>
             <Link to="/recursos" className="text-link">{t('nav.resources')}</Link>

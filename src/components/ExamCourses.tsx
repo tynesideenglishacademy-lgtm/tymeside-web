@@ -6,7 +6,7 @@ import Navigation from './Navigation';
 import Footer from './Footer';
 
 type ExamSlug = keyof typeof examCourses;
-type PageSlug = Exclude<ExamSlug, 'aptis-oposiciones'> | 'examenes-ingles' | 'que-certificado-de-ingles-necesito';
+type PageSlug = ExamSlug | 'examenes-ingles' | 'que-certificado-de-ingles-necesito';
 
 export default function ExamCourses({ slug }: { slug: PageSlug }) {
   const { search } = useLocation();
@@ -18,7 +18,7 @@ export default function ExamCourses({ slug }: { slug: PageSlug }) {
     : 'Preparación de exámenes de inglés en Murcia');
   const description = exam?.intro ?? (guide
     ? 'Cómo comprobar el certificado, el nivel y los plazos que te exige una oposición, universidad o empleador.'
-    : 'Cambridge C2 Proficiency, Aptis ESOL, LanguageCert e IELTS Academic. Consulta qué examen necesitas y cómo prepararlo en Tyneside.');
+    : 'Preparación Cambridge en Puente Tocinos. Consulta el curso C2 Proficiency, los recursos de Cambridge y cómo comprobar qué certificado necesitas.');
   const contactUrl = serviceContactUrl(exam ? slug as ExamSlug : 'examenes-ingles', search, `/${slug}`);
 
   const campaign = campaignParams(search);
@@ -69,7 +69,7 @@ export default function ExamCourses({ slug }: { slug: PageSlug }) {
               </div>
               <div className="resources-tool-grid">
                 <article><h3>Requisitos y nivel inicial</h3><p>Revisamos la titulación, el plazo y tu nivel actual para proponerte un plan.</p><Link to="/level-test">Haz la prueba de nivel →</Link></article>
-                <article><h3>Práctica y feedback</h3><p>Trabajamos con tareas cronometradas y correcciones individuales de expresión oral y escrita.</p><Link to={exam ? `/recursos#practica-${slug}` : "/recursos#exam-practice"}>Ver recursos oficiales →</Link></article>
+                <article><h3>Práctica y feedback</h3><p>Trabajamos con tareas cronometradas y correcciones individuales de expresión oral y escrita.</p><Link to={exam ? "/recursos#nivel-c2" : "/recursos#resource-levels-title"}>Ver recursos oficiales →</Link></article>
                 <article><h3>Precio e inscripción</h3><p>En la propuesta detallamos las horas, materiales, correcciones y simulacros incluidos. La tasa del examen se abona por separado. Te orientamos para inscribirte con el proveedor oficial.</p><Link to={`/que-certificado-de-ingles-necesito${campaignQuery}`}>Consulta la guía de certificados →</Link></article>
               </div>
             </div>

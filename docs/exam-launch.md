@@ -1,5 +1,10 @@
 # Lanzamiento de preparación de exámenes
 
+## Condiciones para publicar
+
+Aptis, IELTS y LanguageCert quedan en preparación interna hasta que cada oferta tenga todos sus materiales terminados y revisados en editorial y la academia disponga de la certificación documental del proveedor correspondiente como centro certificado. Hasta cumplir ambas condiciones, excluir los tres exámenes del sitio público, las listas de interés, los anuncios y las publicaciones promocionales. Las ideas de campaña y fechas de este documento son borradores internos.
+
+
 ## Atención y seguimiento
 
 - Recepción registra el examen de interés, la finalidad, la entidad, el plazo, la titulación o puntuación exigida y el nivel actual. Para IELTS, confirma el módulo, la banda global y los mínimos por destreza. Para Aptis y LanguageCert, apunta el nombre exacto de la variante o cualificación. Guarda el enlace oficial y la fecha de consulta en la ficha del CRM.

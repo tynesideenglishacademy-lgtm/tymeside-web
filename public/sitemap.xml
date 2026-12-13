@@ -11,11 +11,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.tynesideacademy.com/aptis-oposiciones</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.tynesideacademy.com/empresas</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -39,8 +34,6 @@
   </url>
   <url><loc>https://www.tynesideacademy.com/examenes-ingles</loc></url>
   <url><loc>https://www.tynesideacademy.com/cambridge-c2-murcia</loc></url>
-  <url><loc>https://www.tynesideacademy.com/languagecert-murcia</loc></url>
-  <url><loc>https://www.tynesideacademy.com/ielts-murcia</loc></url>
   <url><loc>https://www.tynesideacademy.com/que-certificado-de-ingles-necesito</loc></url>
   <url><loc>https://www.tynesideacademy.com/clases-speaking</loc></url>
 </urlset>

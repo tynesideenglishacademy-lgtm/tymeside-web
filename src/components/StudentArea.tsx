@@ -16,6 +16,7 @@ const EXAM_LEVEL_OPTIONS = [
   { id: 'b1_preliminary', label: 'B1 Preliminary' },
   { id: 'b2_first', label: 'B2 First' },
   { id: 'c1_advanced', label: 'C1 Advanced' },
+  { id: 'c2_proficiency', label: 'C2 Proficiency' },
 ] as const;
 
 const StudentArea = () => {

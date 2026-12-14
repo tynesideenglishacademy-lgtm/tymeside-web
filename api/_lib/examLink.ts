@@ -3,7 +3,7 @@
  * and framework code so they can be tested with `node --test`.
  */
 
-export const EXAM_LEVELS = ['a2_key', 'b1_preliminary', 'b2_first', 'c1_advanced'] as const;
+export const EXAM_LEVELS = ['a2_key', 'b1_preliminary', 'b2_first', 'c1_advanced', 'c2_proficiency'] as const;
 export type ExamLevel = (typeof EXAM_LEVELS)[number];
 
 export interface CatalogEntry {
@@ -25,6 +25,7 @@ const LEVEL_TITLES: Record<ExamLevel, string> = {
   b1_preliminary: 'B1 Preliminary practice',
   b2_first: 'B2 First practice',
   c1_advanced: 'C1 Advanced practice',
+  c2_proficiency: 'C2 Proficiency practice',
 };
 
 export interface TokenRequestBody {

@@ -96,6 +96,7 @@ const resources = {
         label: "Claves del éxito"
       },
       examprep: {
+        courses_link: "Ver preparación de exámenes",
         title: "Acredita tu Nivel: Preparación de Exámenes Oficiales",
         p1: "Tu esfuerzo merece reconocimiento oficial. En Tyneside English Academy somos especialistas en preparar a nuestros alumnos para superar con éxito las certificaciones internacionales más demandadas.",
         p2: "Te entrenamos con simulacros reales, estrategias de examen y refuerzo específico para Cambridge. Además, nuestra afiliación con Exams Levante, centro examinador Platinum ES850, conecta la preparación con la convocatoria oficial. No solo te enseñamos inglés; te enseñamos a aprobar.",
@@ -123,10 +124,10 @@ const resources = {
         skip: "Ir al contenido del área de alumnos",
         label: "Área de alumnos",
         home_title: "Exámenes y recursos para seguir avanzando",
-        home_desc: "Accede con tus credenciales de alumno al portal de aprendizaje, al banco de exámenes y a la Biblioteca Cambridge.",
+        home_desc: "Accede con tus credenciales de alumno al banco de exámenes y a la Biblioteca Cambridge.",
         open: "Abrir área de alumnos",
         title: "Tu inglés, más preparado.",
-        lead: "Tu portal de aprendizaje, el banco de exámenes y una biblioteca privada de preparación Cambridge para alumnos de Tyneside.",
+        lead: "El banco de exámenes y una biblioteca privada de preparación Cambridge para alumnos de Tyneside.",
         private_access: "Acceso privado",
         login_title: "Entra con tu cuenta de alumno",
         login_desc: "Utiliza el mismo correo y contraseña que ya usas en la aplicación de Tyneside.",
@@ -158,8 +159,7 @@ const resources = {
         exam_unavailable: "El acceso se activará cuando el banco de exámenes esté conectado al portal.",
         lms_label: "Tus cursos",
         lms_title: "Portal de aprendizaje",
-        lms_desc: "Tus libros, unidades, práctica y deberes de Tyneside están en el portal de aprendizaje. Entra con la misma cuenta.",
-        lms_open: "Ir al portal de aprendizaje",
+        lms_desc: "Estamos preparando los contenidos y el diseño del portal. Prevemos abrirlo a principios de 2027.",
         library_label: "Material de consulta",
         library: "Biblioteca Cambridge",
         library_desc: "Toolkits descargables y práctica autocorregible para B1 Preliminary, B2 First y C1 Advanced.",
@@ -205,12 +205,12 @@ const resources = {
       trips: {
         title: "Inmersión Total: Viajes y Campamentos",
         p1: "La verdadera asimilación de un idioma ocurre cuando lo vives.",
-        p2: "En colaboración directa con International House Newcastle, desarrollamos campamentos de verano (Summer Camps) y viajes de inmersión lingüística en el extranjero diseñados para vivir el idioma.",
-        p3: "Una oportunidad única para conectar con la herencia británica, hacer amigos y practicar el inglés 24/7 en un entorno estimulante y supervisado.",
+        p2: "Estamos preparando una nueva propuesta de inmersión en el Reino Unido. El centro, el destino y las fechas están pendientes de confirmación.",
+        p3: "Cuéntanos la edad, el nivel y las fechas que te interesan para recibir información sobre el próximo programa.",
         label: "Experiencias internacionales",
         heritage_label: "El idioma, en su contexto",
         heritage_title: "Descubre el patrimonio del noreste de Inglaterra",
-        heritage_desc: "Newcastle es el punto de partida para conocer una región de puentes, castillos, costa y cultura contemporánea. Estas experiencias culturales dan sentido al inglés aprendido en clase y forman parte de las oportunidades de inmersión que ofrecemos a nuestros alumnos.",
+        heritage_desc: "Newcastle es el punto de partida para conocer una región de puentes, castillos, costa y cultura contemporánea. Esta región inspira nuestras propuestas de inmersión y las historias de Tyneside Talks.",
         heritage_city: "Historia en el centro de Newcastle",
         heritage_icon: "El icono del noreste",
         heritage_coast: "Castillos y costa de Northumberland",
@@ -374,7 +374,7 @@ const resources = {
       },
       cookie: {
         aria: "Aviso de cookies",
-        message: "Puedes elegir por separado las tipografías de Google, la monitorización de errores y Google Maps. Los servicios opcionales permanecen desactivados hasta que los autorizas. Guardamos tu elección en este navegador.",
+        message: "Puedes elegir por separado las tipografías de Google, la monitorización de errores, Google Maps y la medición de visitas. Los servicios opcionales permanecen desactivados hasta que los autorizas. Guardamos tu elección en este navegador.",
         more: "Más información sobre las cookies",
         accept: "Aceptar todo",
         essential: "Solo lo imprescindible",
@@ -383,6 +383,7 @@ const resources = {
         fonts: "Tipografías de Google",
         monitoring: "Monitorización de errores (sin grabación de sesión)",
         maps: "Google Maps",
+        analytics: "Medición de visitas",
         save: "Guardar selección"
       }
     }
@@ -481,6 +482,7 @@ const resources = {
         label: "Keys to success"
       },
       examprep: {
+        courses_link: "Explore exam preparation",
         title: "Certify Your Level: Official Exam Preparation",
         p1: "Your effort deserves official recognition. At Tyneside English Academy, we are specialists in preparing our students to successfully pass the most demanded international certifications.",
         p2: "We train you with realistic mock exams, exam strategy and focused Cambridge preparation. Our affiliation with Exams Levante, Platinum authorised exam centre ES850, connects that preparation with the official exam pathway. We don't just teach you English; we teach you how to pass.",
@@ -508,10 +510,10 @@ const resources = {
         skip: "Skip to student area content",
         label: "Student area",
         home_title: "Exams and resources to keep progressing",
-        home_desc: "Use your student credentials to open the learning portal, the Exam Bank and the Cambridge Library.",
+        home_desc: "Use your student credentials to open the Exam Bank and the Cambridge Library.",
         open: "Open student area",
         title: "English, better prepared.",
-        lead: "Your learning portal, the Exam Bank and a private Cambridge preparation library for Tyneside students.",
+        lead: "The Exam Bank and a private Cambridge preparation library for Tyneside students.",
         private_access: "Private access",
         login_title: "Sign in with your student account",
         login_desc: "Use the same email and password you already use in the Tyneside app.",
@@ -543,8 +545,7 @@ const resources = {
         exam_unavailable: "Access will be enabled when the Exam Bank is connected to the portal.",
         lms_label: "Your courses",
         lms_title: "Learning portal",
-        lms_desc: "Your Tyneside books, units, practice and homework are in the learning portal. Sign in with the same account.",
-        lms_open: "Go to the learning portal",
+        lms_desc: "We are developing the portal’s content and design, with an expected launch in early 2027.",
         library_label: "Reference material",
         library: "Cambridge Library",
         library_desc: "Downloadable toolkits and self-marking practice for B1 Preliminary, B2 First and C1 Advanced.",
@@ -590,12 +591,12 @@ const resources = {
       trips: {
         title: "Total Immersion: Trips and Camps",
         p1: "The true assimilation of a language happens when you live it.",
-        p2: "In direct collaboration with International House Newcastle, we develop Summer Camps and language immersion trips abroad designed to experience the language.",
-        p3: "A unique opportunity to connect with British heritage, make friends, and practice English 24/7 in a stimulating and supervised environment.",
+        p2: "We are preparing a new UK immersion programme. The provider, destination and dates are awaiting confirmation.",
+        p3: "Tell us the learner’s age, level and preferred dates if you would like to hear about the next programme.",
         label: "International experiences",
         heritage_label: "Language in context",
         heritage_title: "Discover the heritage of North East England",
-        heritage_desc: "Newcastle is the starting point for a region of bridges, castles, coastline and contemporary culture. These cultural experiences give real context to classroom English and form part of the immersion opportunities we offer our students.",
+        heritage_desc: "Newcastle is the starting point for a region of bridges, castles, coastline and contemporary culture. The region inspires our immersion plans and the stories we share on Tyneside Talks.",
         heritage_city: "History in central Newcastle",
         heritage_icon: "The icon of the North East",
         heritage_coast: "Northumberland castles and coast",
@@ -759,7 +760,7 @@ const resources = {
       },
       cookie: {
         aria: "Cookie notice",
-        message: "Choose Google Fonts, error monitoring and Google Maps separately. Optional services stay off until you allow them. We save your choice in this browser.",
+        message: "Choose Google Fonts, error monitoring, Google Maps and website analytics separately. Optional services stay off until you allow them. We save your choice in this browser.",
         more: "Learn more about cookies",
         accept: "Accept all",
         essential: "Essential only",
@@ -768,6 +769,7 @@ const resources = {
         fonts: "Google Fonts",
         monitoring: "Error monitoring (no session recording)",
         maps: "Google Maps",
+        analytics: "Website analytics",
         save: "Save selection"
       }
     }

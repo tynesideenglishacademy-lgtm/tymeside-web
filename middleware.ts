@@ -18,8 +18,11 @@ const ROUTE_TO_SNAPSHOT: Record<string, string> = {
   '/aviso-legal': 'aviso-legal',
   '/privacidad': 'privacidad',
   '/cookies': 'cookies',
-  '/aptis-oposiciones': 'aptis-oposiciones',
+  '/examenes-ingles': 'examenes-ingles',
+  '/cambridge-c2-murcia': 'cambridge-c2-murcia',
+  '/que-certificado-de-ingles-necesito': 'que-certificado-de-ingles-necesito',
   '/empresas': 'empresas',
+  '/clases-speaking': 'clases-speaking',
   '/colegios': 'colegios',
   '/one-to-one': 'one-to-one',
   '/traduccion': 'traduccion',
@@ -27,6 +30,7 @@ const ROUTE_TO_SNAPSHOT: Record<string, string> = {
   '/level-test': 'level-test',
   '/recursos': 'recursos',
   '/examen-prueba-ingles': 'examen-prueba-ingles',
+  '/podcast': 'podcast',
 };
 
 // Vercel statically parses this export at build time to build its edge
@@ -40,8 +44,11 @@ export const config = {
     '/aviso-legal',
     '/privacidad',
     '/cookies',
-    '/aptis-oposiciones',
+    '/examenes-ingles',
+    '/cambridge-c2-murcia',
+    '/que-certificado-de-ingles-necesito',
     '/empresas',
+    '/clases-speaking',
     '/colegios',
     '/one-to-one',
     '/traduccion',
@@ -49,6 +56,7 @@ export const config = {
     '/level-test',
     '/recursos',
     '/examen-prueba-ingles',
+    '/podcast',
   ],
 };
 

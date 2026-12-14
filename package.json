@@ -12,6 +12,7 @@
     "build": "npm run check:prerender && npm run test:level-test && tsc -b && vite build",
     "check:prerender": "node scripts/check-prerender.mjs",
     "test:presence": "node --test tests/enquiryContext.test.ts",
+    "test:analytics": "node tests/analyticsConsent.browser.mjs",
     "prerender": "vite build && node scripts/prerender.mjs",
     "lint": "oxlint",
     "preview": "vite preview",

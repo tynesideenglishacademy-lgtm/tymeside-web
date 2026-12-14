@@ -105,9 +105,9 @@ const ExamPrep = () => {
                 <span>{t('examprep.cta')}</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
               </Link>
-              <a href="#contact" className="btn-secondary">
-                {t('examprep.details')}
-              </a>
+              <Link to="/examenes-ingles" className="btn-secondary">
+                {t('examprep.courses_link')}
+              </Link>
             </div>
 
             {/* The ten-minute adaptive test above stays the headline offer. This

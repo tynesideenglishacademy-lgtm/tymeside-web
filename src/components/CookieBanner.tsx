@@ -76,7 +76,7 @@ const CookieBanner = () => {
         </p>
         <fieldset className="cookie-preferences">
           <legend>{t('cookie.preferences')}</legend>
-          {(['fonts', 'monitoring', 'maps'] as const).map(category => (
+          {(['fonts', 'monitoring', 'maps', 'analytics'] as const).map(category => (
             <label key={category}>
               <input type="checkbox" checked={preferences[category]} onChange={event => updatePreferences(previous => ({ ...previous, [category]: event.target.checked }))} />
               {t(`cookie.${category}`)}
@@ -95,7 +95,7 @@ const CookieBanner = () => {
           <button
             type="button"
             className="btn-secondary cookie-banner-btn"
-            onClick={() => choose({ fonts: true, monitoring: true, maps: true })}
+            onClick={() => choose({ fonts: true, monitoring: true, maps: true, analytics: true })}
           >
             {t('cookie.accept')}
           </button>

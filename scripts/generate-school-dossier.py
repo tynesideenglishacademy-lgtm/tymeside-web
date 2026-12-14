@@ -21,8 +21,15 @@ INK = HexColor("#162331")
 MUTED = HexColor("#667585")
 LINE = HexColor("#DCE3E8")
 
-pdfmetrics.registerFont(TTFont("Tyneside", r"C:\Windows\Fonts\arial.ttf"))
-pdfmetrics.registerFont(TTFont("Tyneside-Bold", r"C:\Windows\Fonts\arialbd.ttf"))
+WINDOWS_FONTS = Path(r"C:\Windows\Fonts")
+LINUX_FONTS = Path("/usr/share/fonts/truetype/liberation")
+FONT_FILES = {
+    "Tyneside": (WINDOWS_FONTS / "arial.ttf", LINUX_FONTS / "LiberationSans-Regular.ttf"),
+    "Tyneside-Bold": (WINDOWS_FONTS / "arialbd.ttf", LINUX_FONTS / "LiberationSans-Bold.ttf"),
+}
+for name, (arial, fallback) in FONT_FILES.items():
+    pdfmetrics.registerFont(TTFont(name, str(arial if arial.exists() else fallback)))
+
 
 
 def draw_image_fit(c, path, x, y, width, height, contain=False):
@@ -150,7 +157,7 @@ def build():
         "Grupos reducidos y enfoque práctico de comunicación real.",
         "Seguimiento académico y comunicación con familias y coordinación.",
         "Itinerario de preparación para Cambridge English Qualifications.",
-        "Opciones de inmersión cultural con International House Newcastle."
+        "Propuestas de inmersión cultural en el Reino Unido, sujetas a confirmación."
     ]
     yy = 236
     for item in bullets:
@@ -201,7 +208,7 @@ def build():
     c.setFillColor(white)
     c.setFont("Tyneside-Bold", 18)
     c.drawString(64, 286, "Experiencias que conectan idioma y cultura")
-    wrap(c, "Charlas culturales, proyectos sobre el noreste de Inglaterra y oportunidades de inmersión con International House Newcastle. Cada propuesta se adapta a la edad, calendario y condiciones del centro.",
+    wrap(c, "Charlas culturales, proyectos sobre el noreste de Inglaterra y propuestas de inmersión en el Reino Unido sujetas a confirmación. Cada propuesta se adapta a la edad, calendario y condiciones del centro.",
          64, 255, 450, size=10.5, leading=15, color=HexColor("#D8E2EB"))
     c.setFont("Tyneside-Bold", 9)
     c.setFillColor(GOLD)

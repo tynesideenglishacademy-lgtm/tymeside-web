@@ -1,7 +1,7 @@
 /** Optional services are disabled until the visitor chooses them individually. */
 export type ConsentValue = 'granted' | 'denied';
-export type ConsentPreferences = { fonts: boolean; monitoring: boolean; maps: boolean };
-export const ESSENTIAL_ONLY: ConsentPreferences = { fonts: false, monitoring: false, maps: false };
+export type ConsentPreferences = { fonts: boolean; monitoring: boolean; maps: boolean; analytics: boolean };
+export const ESSENTIAL_ONLY: ConsentPreferences = { fonts: false, monitoring: false, maps: false, analytics: false };
 const STORAGE_KEY = 'tea:privacy-preferences:v2';
 export const CONSENT_CHANGED_EVENT = 'tea:consent-changed';
 export const CONSENT_OPEN_EVENT = 'tea:consent-open';
@@ -12,7 +12,8 @@ export function readPreferences(): ConsentPreferences | null {
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
     if (stored && ['fonts', 'monitoring', 'maps'].every(key => typeof stored[key] === 'boolean')) {
-      return { fonts: stored.fonts, monitoring: stored.monitoring, maps: stored.maps };
+      // Older choices never implied consent to analytics.
+      return { fonts: stored.fonts, monitoring: stored.monitoring, maps: stored.maps, analytics: stored.analytics === true };
     }
     // Honour previous refusals; ask previous accepters for separate choices.
     if (localStorage.getItem('tea:cookie-consent') === 'denied') return { ...ESSENTIAL_ONLY };
@@ -32,7 +33,7 @@ export function openConsentSettings(): void {
 
 export function setPreferences(choice: ConsentPreferences): void {
   const previous = readPreferences();
-  memoryChoice = { fonts: choice.fonts, monitoring: choice.monitoring, maps: choice.maps };
+  memoryChoice = { fonts: choice.fonts, monitoring: choice.monitoring, maps: choice.maps, analytics: choice.analytics };
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryChoice));
     localStorage.removeItem('tea:cookie-consent');
@@ -41,7 +42,7 @@ export function setPreferences(choice: ConsentPreferences): void {
   window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT));
   // Reload terminates already-running monitoring code.
   // The saved choice prevents it starting again.
-  if (previous?.monitoring && !choice.monitoring) window.location.reload();
+  if ((previous?.monitoring && !choice.monitoring) || (previous?.analytics && !choice.analytics)) window.location.reload();
 }
 
 export function allowMap(): void {

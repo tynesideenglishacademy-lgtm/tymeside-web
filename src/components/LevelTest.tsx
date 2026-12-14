@@ -360,8 +360,8 @@ export default function LevelTest() {
 
     let savedToCrm = false;
     if (!practiceOnly) {
-      // Assessment analytics carry only the CEFR band.
-      trackEvent('test_completed', { cefr: finalCEFR });
+      // Record completion without transmitting the learner's assessment result.
+      trackEvent('test_completed');
       try {
         await submitLead({
           source: 'level-test',

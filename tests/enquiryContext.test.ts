@@ -19,3 +19,19 @@ test('unrecognised interest and landing cannot become arbitrary form or event va
   assert.equal(enquiryContext('', '/empresas').landing, '/empresas');
   assert.ok(enquiryContext(`?utm_campaign=${'x'.repeat(1000)}`).notes.at(-1)!.length < 100);
 });
+
+test('exam enquiries preserve the selected qualification and the guide origin', () => {
+  const url = new URL(serviceContactUrl('cambridge-c2-murcia', '?utm_source=youtube', '/cambridge-c2-murcia'), 'https://example.test');
+  assert.equal(selectedInterest(url.search), 'Cambridge C2 Proficiency');
+  assert.deepEqual(enquiryContext(url.search), {
+    landing: '/cambridge-c2-murcia',
+    notes: ['Página de origen: /cambridge-c2-murcia', 'utm_source: youtube'],
+  });
+  const guide = new URL(serviceContactUrl('examenes-ingles', '', '/que-certificado-de-ingles-necesito'), 'https://example.test');
+  assert.equal(selectedInterest(guide.search), 'Orientación sobre certificados de inglés');
+  assert.equal(enquiryContext(guide.search).landing, '/que-certificado-de-ingles-necesito');
+  for (const [slug, interest] of [['aptis-oposiciones', 'Aptis ESOL'], ['ielts-murcia', 'IELTS Academic'], ['languagecert-murcia', 'LanguageCert']]) {
+    assert.equal(enquiryContext('', `/${slug}`).landing, '/');
+    assert.equal(selectedInterest(`?interest=${encodeURIComponent(interest)}`), '');
+  }
+});

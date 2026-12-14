@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Navigation from './Navigation';
 import Footer from './Footer';
-import { ACADEMY_ACCOUNT_LOGIN_URL, LEARNING_PORTAL_URL, STUDENT_EXAM_BANK_URL } from '../lib/enrolmentLinks';
+import { CRM_LOGIN_URL, STUDENT_EXAM_BANK_URL } from '../lib/enrolmentLinks';
 import { supabase } from '../lib/supabaseClient';
 import { useStudentSession } from '../hooks/useStudentSession';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -109,7 +109,6 @@ const StudentArea = () => {
                 <p className="student-login-eyebrow">{t('student_area.private_access')}</p>
                 <h2 id="student-login-title">{t('student_area.login_title')}</h2>
                 <p>{t('student_area.login_desc')}</p>
-                <p><a className="text-link" href={LEARNING_PORTAL_URL}>{t('student_area.lms_open')}</a></p>
                 <form onSubmit={handleLogin} className="student-login-form">
                   <label>
                     <span>{t('student_area.email')}</span>
@@ -124,7 +123,7 @@ const StudentArea = () => {
                     {submitting ? t('student_area.signing_in') : t('student_area.sign_in')}
                   </button>
                 </form>
-                <p className="student-login-help"><a href={ACADEMY_ACCOUNT_LOGIN_URL}>{t('student_area.password_recovery')}</a></p>
+                <p className="student-login-help"><a href={CRM_LOGIN_URL}>{t('student_area.password_recovery')}</a></p>
                 <p className="student-login-help">{t('student_area.login_help')} <a href="mailto:secretaria@tynesideacademy.com">secretaria@tynesideacademy.com</a></p>
               </aside>
             </div>
@@ -152,7 +151,6 @@ const StudentArea = () => {
                       <h3>{t('student_area.lms_title')}</h3>
                       <p>{t('student_area.lms_desc')}</p>
                     </div>
-                    <a href={LEARNING_PORTAL_URL} className="btn-editorial-primary" onClick={() => void trackActivity({ eventType: 'learning_portal_opened' })}>{t('student_area.lms_open')}</a>
                   </article>
                   <article className="student-module student-module-exams">
                     <div>

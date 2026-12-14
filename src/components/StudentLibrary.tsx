@@ -206,7 +206,7 @@ export default function StudentLibrary({ trackActivity, previewDownloads = false
             <h2 id="resource-library-title">{english ? 'Study with a clear purpose.' : 'Estudia con un objetivo claro.'}</h2>
             <p>{english ? 'Focused preparation from A2 Key to C2 Proficiency. Download a level toolkit or complete a short self-marking practice session.' : 'Preparación enfocada de A2 Key a C2 Proficiency. Descarga una guía de tu nivel o completa una actividad breve con corrección inmediata.'}</p>
           </div>
-          <div className="student-level-filter" aria-label="Filter resources by exam level">
+          <div className="student-level-filter" role="group" aria-label={english ? 'Filter resources by exam level' : 'Filtrar recursos por nivel'}>
             {levels.map((item) => (
               <button
                 type="button"
@@ -231,7 +231,7 @@ export default function StudentLibrary({ trackActivity, previewDownloads = false
               const state = downloadState[resource.key];
               return (
                 <article key={resource.key} className={`student-resource-card${isOpen ? ' is-open' : ''}`}>
-                  <div className="student-resource-meta"><span>{resource.level}</span><span>{resource.pages} pages</span></div>
+                  <div className="student-resource-meta"><span>{resource.level}</span><span>{resource.pages} {english ? 'pages' : 'páginas'}</span></div>
                   <h3>{resource.title}</h3>
                   <p>{resource.summary}</p>
                   <div className="student-card-actions">

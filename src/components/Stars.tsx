@@ -1,4 +1,5 @@
-/** Five stars, filled to `rating`. Shared by the hero badge and the reviews grid. */
+import { memo } from 'react';
+
 const Stars = ({ rating, size = 17, onDark = true }: { rating: number; size?: number; onDark?: boolean }) => (
   <div
     style={{ display: 'inline-flex', gap: '0.1rem', color: onDark ? 'var(--color-gold)' : 'var(--color-gold-ink)' }}
@@ -23,4 +24,4 @@ const Stars = ({ rating, size = 17, onDark = true }: { rating: number; size?: nu
   </div>
 );
 
-export default Stars;
+export default memo(Stars);

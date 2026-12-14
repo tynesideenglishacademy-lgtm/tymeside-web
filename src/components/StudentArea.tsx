@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Navigation from './Navigation';
 import Footer from './Footer';
-import { STUDENT_EXAM_BANK_URL } from '../lib/enrolmentLinks';
+import { CRM_LOGIN_URL, STUDENT_EXAM_BANK_URL } from '../lib/enrolmentLinks';
 import { supabase } from '../lib/supabaseClient';
 import { useStudentSession } from '../hooks/useStudentSession';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -123,6 +123,7 @@ const StudentArea = () => {
                     {submitting ? t('student_area.signing_in') : t('student_area.sign_in')}
                   </button>
                 </form>
+                <p className="student-login-help"><a href={CRM_LOGIN_URL}>{t('student_area.password_recovery')}</a></p>
                 <p className="student-login-help">{t('student_area.login_help')} <a href="mailto:secretaria@tynesideacademy.com">secretaria@tynesideacademy.com</a></p>
               </aside>
             </div>

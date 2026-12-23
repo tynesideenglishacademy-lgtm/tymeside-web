@@ -168,7 +168,7 @@ const es: Record<LegalSlug, LegalDoc> = {
       {
         heading: '1. Qué usamos',
         paragraphs: [
-          'Almacenamiento técnico imprescindible: guardamos en el almacenamiento local de tu navegador únicamente tu decisión sobre este aviso, para no volver a preguntártelo. No requiere consentimiento.',
+          'Almacenamiento técnico imprescindible: guardamos en el almacenamiento local de tu navegador únicamente tu decisión sobre este aviso, para no volver a preguntártelo, y el idioma que elijas con el selector, para mantenerlo en tu próxima visita. No requiere consentimiento.',
           'Vercel Web Analytics, Metricool y Google Analytics 4 se utilizan, solo con tu consentimiento, para medir el tráfico de las páginas públicas. Google Analytics puede guardar cookies de medición. La medición no se utiliza en el área de alumnos y no activa la personalización publicitaria.',
         ],
       },
@@ -320,7 +320,7 @@ const en: Record<LegalSlug, LegalDoc> = {
       {
         heading: '1. What we use',
         paragraphs: [
-          'Essential technical storage: we save only your decision about this notice in your browser’s local storage, so we do not ask again. No consent is required.',
+          'Essential technical storage: we save only your decision about this notice, so we do not ask again, and the language you choose with the language button, so it is kept for your next visit, in your browser’s local storage. No consent is required.',
           'Vercel Web Analytics, Metricool and Google Analytics 4 are used only with your consent to measure traffic on public pages. Google Analytics may set measurement cookies. Analytics is disabled in the student area and does not enable advertising personalisation.',
         ],
       },

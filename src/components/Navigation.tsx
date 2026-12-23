@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
+import { chooseLanguage } from '../i18n';
 import { PRE_ENROLMENT_URL } from '../lib/enrolmentLinks';
 
 const Navigation = () => {
@@ -48,7 +49,7 @@ const Navigation = () => {
   const toggleLanguage = () => {
     const currentLang = i18n.language || 'es';
     const newLang = currentLang.startsWith('es') ? 'en' : 'es';
-    i18n.changeLanguage(newLang);
+    void chooseLanguage(newLang);
   };
 
   const currentLangDisplay = (i18n.language || 'es').startsWith('en') ? 'EN' : 'ES';

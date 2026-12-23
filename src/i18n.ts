@@ -776,11 +776,29 @@ const resources = {
   }
 };
 
+const LANGUAGE_KEY = 'tea:language';
+
+const storedLanguage = (): 'es' | 'en' => {
+  try {
+    return localStorage.getItem(LANGUAGE_KEY) === 'en' ? 'en' : 'es';
+  } catch {
+    return 'es'; // Storage may be blocked. Spanish stays the default.
+  }
+};
+
+/** Switch language and remember it. Call only when the visitor chooses one. */
+export const chooseLanguage = (lng: 'es' | 'en') => {
+  try {
+    localStorage.setItem(LANGUAGE_KEY, lng);
+  } catch { /* The choice still applies until the next page load. */ }
+  return i18n.changeLanguage(lng);
+};
+
 i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: "es", // Spanish as default
+    lng: storedLanguage(), // Spanish unless the visitor chose English
     fallbackLng: "en",
     interpolation: {
       escapeValue: false
